@@ -1,837 +1,913 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rihayi – Delhi NCR Winter 2026</title>
-<meta name="description" content="Rihayi offline social discovery in Delhi NCR. Curated codes, unscripted nights.">
-<meta name="theme-color" content="#121212">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; base-uri 'self'; form-action 'self';" />
+  <title>रि (_rihayi_) — Offline Cultural Collective | Delhi NCR</title>
+  <meta name="description" content="Born as human? Let's behave like one. Curated offline experiences across Delhi NCR." />
 
-<!-- Typography: Cormorant Garamond & Playfair Display (Cinematic Vintage Style) + Plus Jakarta Sans -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Editorial Font Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<style>
-:root {
-  --bg-deep: #121212;
-  --bg-sidebar: #171717;
-  --bg-card: #222222;
-  --bg-card-hover: #2c2c2c;
-  --border-muted: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(226, 176, 103, 0.28);
-  --text-primary: #FFFFFF;
-  --text-muted: #b5b1a8;
-  --text-dim: #6e6b63;
-  --accent-gold: #e2b067;
-  --accent-gold-soft: rgba(226, 176, 103, 0.12);
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-pill: 9999px;
-  --sidebar-w: 240px;
-}
+  <!-- Guarded Google Analytics (G-87RS9MEHN2) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-87RS9MEHN2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      if (window.location.protocol !== 'file:') dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-87RS9MEHN2', { send_page_view: true, anonymize_ip: true });
+  </script>
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
-body {
-  background-color: var(--bg-deep);
-  color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: 14px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#121212',
+            charcoal: '#181818',
+            surface: '#222222',
+            paper: '#F2EDE4',
+            muted: '#B5ADA2',
+            gold: '#E2B067',
+          },
+        },
+      },
+    };
+  </script>
 
-/* Background Atmospheric Gradient Glow */
-body::before {
-  content: '';
-  position: fixed;
-  top: -150px;
-  right: -150px;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(226, 176, 103, 0.06) 0%, transparent 70%);
-  z-index: 0;
-  pointer-events: none;
-}
+  <style>
+    :root {
+      --bg: #121212;
+      --paper: #F2EDE4;
+      --gold: #E2B067;
+      --line: rgba(242, 237, 228, 0.16);
+    }
 
-.cinematic-font {
-  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
-  letter-spacing: -0.02em;
-}
+    html, body {
+      background-color: var(--bg);
+      color: var(--paper);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.layout {
-  display: flex;
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-}
+    /* ri.img1.png Page Background with Obsidian Scrim */
+    .page-bg-media {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(180deg, rgba(14, 13, 12, 0.82) 0%, rgba(18, 18, 18, 0.76) 50%, rgba(12, 12, 12, 0.90) 100%),
+        url("ri.img1.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
 
-/* SIDEBAR NAVIGATION */
-aside.sidebar {
-  width: var(--sidebar-w);
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-muted);
-  padding: 24px 18px 20px;
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  flex-shrink: 0;
-  z-index: 40;
-}
+    .hairline { border-color: var(--line); }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  text-decoration: none;
-  cursor: pointer;
-}
-.brand-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--text-primary);
-  color: var(--bg-deep);
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 700;
-}
-.brand-text h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  color: var(--text-primary);
-  line-height: 1;
-  font-weight: 700;
-}
+    /* Tiered Glassmorphism */
+    .glass-clear {
+      background: rgba(20, 20, 22, 0.56);
+      backdrop-filter: blur(14px) saturate(155%);
+      -webkit-backdrop-filter: blur(14px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 34px rgba(0, 0, 0, 0.45);
+    }
 
-.nav-group-label {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  margin-bottom: 8px;
-  padding-left: 6px;
-}
+    .glass-panel {
+      position: relative;
+      background: linear-gradient(155deg, rgba(32, 31, 30, 0.76) 0%, rgba(16, 16, 17, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 26px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
 
-.nav-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 13px;
-  border-radius: 10px;
-  text-decoration: none;
-  transition: all 0.15s ease;
-  cursor: pointer;
-}
-.nav-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
-.nav-link:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
-}
-.nav-link.active {
-  background: var(--bg-card);
-  color: var(--accent-gold);
-  border: 1px solid var(--border-gold);
-}
-.nav-link.active svg { stroke: var(--accent-gold); }
+    /* Rectangular Curvy Image Cards */
+    .curvy-photo-card {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 237, 228, 0.2);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+    .curvy-photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(226, 176, 103, 0.65);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62);
+    }
+    .curvy-photo-card .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.46) contrast(1.06);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .curvy-photo-card:hover .card-bg {
+      transform: scale(1.04);
+      filter: brightness(0.56) contrast(1.08);
+    }
+    .curvy-photo-card .card-scrim {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(14, 13, 12, 0.52) 0%, rgba(14, 13, 12, 0.88) 100%);
+    }
 
-/* SIDEBAR FOOTER CONCIERGE BUTTON */
-.sidebar-footer {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-muted);
-}
-.btn-concierge {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-muted);
-  color: var(--text-primary);
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-}
-.btn-concierge:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-gold);
-  color: var(--accent-gold);
-}
+    .glass-sheen { position: relative; overflow: hidden; }
+    .glass-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(226, 176, 103, 0.2), transparent 58%);
+      z-index: 3;
+    }
+    .glass-sheen:hover::after { opacity: 1; }
 
-/* MAIN CONTENT */
-main.main-area {
-  flex: 1;
-  padding: 22px 30px 80px;
-  max-width: 1020px;
-  margin: 0 auto;
-}
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* TOP STATUS BAR */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-muted);
-  margin-bottom: 22px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.location-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.counter-chip {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.counter-chip span.sym { color: var(--accent-gold); }
-.secret-gate-badge {
-  background: #000;
-  color: var(--accent-gold);
-  border: 1px solid var(--border-gold);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+    .overlay { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    .overlay-panel { transform: translateY(16px) scale(0.98); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .overlay.active .overlay-panel { transform: translateY(0) scale(1); }
 
-/* VIEW TOGGLING */
-.view-panel {
-  display: none;
-  animation: fadeIn 0.25s ease-out forwards;
-}
-.view-panel.active {
-  display: block;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.32s ease; }
+    .faq-item.open .faq-body { max-height: 220px; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
 
-/* 1. CODES HUB VIEW */
-.hub-intro-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  margin-bottom: 22px;
-  position: relative;
-  overflow: hidden;
-}
-.hub-eyebrow {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--accent-gold);
-  display: block;
-  margin-bottom: 6px;
-}
-.hub-title {
-  font-size: clamp(28px, 4.2vw, 46px);
-  color: var(--text-primary);
-  line-height: 1.08;
-  font-weight: 600;
-}
-.hub-desc {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  max-width: 600px;
-  margin-top: 8px;
-  line-height: 1.5;
-}
-.hand-written {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  font-family: 'Caveat', cursive;
-  font-size: 21px;
-  color: var(--accent-gold);
-  transform: rotate(-3deg);
-  opacity: 0.9;
-}
+    .gate-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 1px solid rgba(242, 237, 228, 0.35);
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.2s ease;
+    }
+    .gate-check::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.15s ease;
+      background: #121212;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .gate-check:checked { background: #E2B067; border-color: #E2B067; }
+    .gate-check:checked::before { transform: scale(1); }
 
-/* SIDE-BY-SIDE MOBILE & DESKTOP CODES GRID */
-.codes-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.code-preview-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  padding: 10px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-}
-.code-preview-box:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-gold);
-  background: var(--bg-card-hover);
-}
-.poster-aspect {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: #181818;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.04);
-}
-.poster-aspect img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background-color: #0b0b0b;
-  display: block;
-}
-.code-box-meta {
-  padding: 10px 4px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.code-box-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-.code-box-sub {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  padding: 0 4px 4px;
-}
-
-/* PROTOCOLS & SAFETY STRIP */
-.protocols-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
-}
-.protocol-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-.protocol-num {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--accent-gold);
-  text-transform: uppercase;
-}
-.protocol-card h4 {
-  font-size: 13.5px;
-  font-weight: 700;
-  margin: 4px 0 6px;
-}
-.protocol-card p {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-/* 300 CLAUSE / TRUST SHIELD */
-.trust-shield-card {
-  background: linear-gradient(180deg, #1f1d19 0%, #171614 100%);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-lg);
-  padding: 22px 24px;
-  margin-bottom: 24px;
-}
-.trust-shield-card h3 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.trust-shield-card p {
-  color: var(--text-muted);
-  font-size: 13px;
-  line-height: 1.55;
-  margin-top: 6px;
-}
-
-/* ACCORDION FAQ SECTION */
-.faq-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  padding: 24px 22px;
-  margin-bottom: 24px;
-}
-.faq-header {
-  margin-bottom: 16px;
-}
-.faq-header h3 {
-  font-size: 22px;
-  font-weight: 700;
-}
-.faq-item {
-  border-bottom: 1px solid var(--border-muted);
-  padding: 12px 0;
-}
-.faq-item:last-child { border-bottom: none; }
-.faq-question {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
-  color: var(--text-primary);
-}
-.faq-question:hover { color: var(--accent-gold); }
-.faq-answer {
-  display: none;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  padding-top: 8px;
-}
-.faq-item.open .faq-answer { display: block; }
-.faq-item.open .faq-icon { transform: rotate(45deg); color: var(--accent-gold); }
-.faq-icon { transition: transform 0.2s; font-size: 16px; font-weight: 700; }
-
-/* 2. RULES & POLICIES VIEW */
-.policy-hub-header {
-  margin-bottom: 18px;
-}
-.policy-hub-header h2 {
-  font-size: 28px;
-  font-weight: 700;
-}
-.policy-hub-header p {
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-top: 2px;
-}
-.policy-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.policy-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  padding: 22px 24px;
-}
-.policy-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.policy-card p, .policy-card ul {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-.policy-card ul {
-  padding-left: 20px;
-  margin-top: 8px;
-}
-.policy-card li {
-  margin-bottom: 6px;
-}
-
-/* MOBILE BOTTOM BAR */
-.mobile-bottom-bar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(18, 18, 18, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-muted);
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-  z-index: 50;
-  justify-content: space-around;
-  align-items: center;
-}
-.mobile-nav-btn {
-  background: transparent;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--text-dim);
-  gap: 3px;
-  cursor: pointer;
-  padding: 4px 8px;
-  text-decoration: none;
-}
-.mobile-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-.mobile-nav-btn.active { color: var(--accent-gold); }
-
-/* RESPONSIVE TUNING */
-@media (max-width: 900px) {
-  aside.sidebar { display: none; }
-  main.main-area { padding: 14px 12px 90px; }
-  .mobile-bottom-bar { display: flex; }
-  .protocols-grid { grid-template-columns: 1fr; }
-  .hand-written { display: none; }
-}
-
-/* MOBILE 1-SCREEN VIEW FOR CODES (2-COLUMN HORIZONTAL GRID) */
-@media (max-width: 600px) {
-  .codes-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .code-preview-box {
-    padding: 8px;
-  }
-  .code-box-title {
-    font-size: 13px;
-  }
-  .code-box-meta span {
-    font-size: 11px;
-  }
-  .hub-intro-card {
-    padding: 20px 16px;
-  }
-}
-</style>
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse-live { animation: pulseDot 2s ease-in-out infinite; }
+  </style>
 </head>
-<body>
+<body class="bg-obsidian text-paper selection:bg-gold selection:text-obsidian">
+  <!-- Background: ri.img1.png -->
+  <div class="page-bg-media" aria-hidden="true"></div>
 
-<div class="layout">
-  
-  <!-- SIDEBAR (Desktop) -->
-  <aside class="sidebar">
-    <div class="brand" onclick="switchTab('codes')">
-      <div class="brand-icon">R</div>
-      <div class="brand-text">
-        <h1>Rihayi</h1>
-      </div>
-    </div>
-
-    <div class="nav-group-label">Navigation</div>
-    <ul class="nav-links">
-      <li>
-        <div class="nav-link active" id="nav-codes" onclick="switchTab('codes')">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-          Codes Hub
-        </div>
-      </li>
-      <li>
-        <a href="elitecrashers.html" class="nav-link" id="nav-code01">
-          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
-          Code 01 (Shaadi)
-        </a>
-      </li>
-      <li>
-        <a href="festihunt.html" class="nav-link" id="nav-code02">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          Code 02 (Hunt)
-        </a>
-      </li>
-      <li>
-        <div class="nav-link" id="nav-policy" onclick="switchTab('policy')">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          Rules & Policies
-        </div>
-      </li>
-    </ul>
-
-    <div class="sidebar-footer">
-      <a href="mailto:akshadd111@gmail.com?subject=Rihayi%20Desk%20Inquiry%20%7C%20Access%20%26%20Screening&body=Hi%20Rihayi%20Team%2C%0A%0AI%20am%20reaching%20out%20regarding%20the%20Delhi%20Winter%202026%20gatherings.%0A%0A-%20My%20Name%3A%0A-%20City%20Quadrant%20(e.g.%20South%20Delhi%20%2F%20Gurugram)%3A%0A-%20My%20Query%20%2F%20Collaboration%20Note%3A%0A%0ABest%2C" class="btn-concierge">
-        <span>✉️ Official Concierge</span>
+  <!-- 1. GLASSY TOPBAR -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-4 sm:px-6">
+    <div class="glass-clear max-w-[1380px] mx-auto rounded-full px-5 sm:px-7 py-2 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <span class="font-serif italic text-3xl tracking-tight text-gold leading-none">रि</span>
+        <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-muted border-l hairline pl-3">
+          The R Collective
+        </span>
       </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <a href="#manifesto" class="hover:text-paper transition-colors">Ethos</a>
+        <a href="#lineup" class="hover:text-paper transition-colors">Lineup</a>
+        <a href="#passes" class="hover:text-paper transition-colors">Passes</a>
+        <a href="#faq" class="hover:text-paper transition-colors">Notes</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold pulse-live"></span>
+          <span id="istClock">DEL · --:-- IST</span>
+        </span>
+        <button type="button" onclick="openIndexModal()" class="rounded-full border hairline hover:border-gold/60 bg-white/[0.04] text-paper font-mono text-[10px] uppercase tracking-[0.18em] px-4 py-2 transition-colors cursor-pointer">
+          Index
+        </button>
+        <button type="button" onclick="openRsvpModal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] px-4 py-2 transition-colors cursor-pointer">
+          Request Invite
+        </button>
+      </div>
     </div>
-  </aside>
+  </header>
 
-  <!-- MAIN VIEWPORT -->
-  <main class="main-area">
-
-    <!-- Top Status Bar -->
-    <div class="topbar">
-      <div class="location-pill">
-        📍 <span>Delhi NCR · Winter 2026 Chapter</span>
-      </div>
-      <div class="topbar-actions">
-        <div class="counter-chip">
-          <span class="sym">🪙</span>
-          <span>300 / 300 Cap</span>
-        </div>
-        <div class="secret-gate-badge">
-          🔒 Secret Gate
-        </div>
-      </div>
-    </div>
-
-    <!-- ==============================================
-         VIEW 1: CODES HUB
-         ============================================== -->
-    <section id="view-codes" class="view-panel active">
-      <div class="hub-intro-card">
-        <span class="hub-eyebrow">TWO CODES. ONE DELHI WINTER.</span>
-        <h2 class="hub-title cinematic-font">Two codes. <em>Two different worlds.</em></h2>
-        <p class="hub-desc">Some will crash Delhi's wildest staged wedding with live baraat and zero relatives. Others will hunt clues through a clandestine mystery night. Both are in 1 view.</p>
-        <span class="hand-written">Real people. Real moments.</span>
-      </div>
-
-      <!-- SIDE-BY-SIDE 2 CODES -->
-      <div class="codes-grid">
-        <!-- Code 01 Box -->
-        <a href="elitecrashers.html" class="code-preview-box">
-          <div class="poster-aspect">
-            <img src="ec.img5.png" alt="Code 1: Elitecrashers" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'">
+  <main id="top" class="relative z-10 pt-24">
+    <!-- 2. HERO -->
+    <section class="max-w-[1380px] mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-20 border-b hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
+        <div class="lg:col-span-8 reveal visible">
+          <div class="font-mono text-[11px] uppercase tracking-[0.24em] text-gold mb-6 flex items-center gap-3">
+            <span>Issue 04 · Winter 2026</span>
+            <span class="w-10 h-px bg-gold/60"></span>
+            <span>Delhi NCR</span>
           </div>
-          <div class="code-box-meta">
-            <span class="code-box-title cinematic-font">Code 1: Elitecrashers</span>
-            <span style="color:var(--accent-gold); font-weight:800;">→</span>
-          </div>
-          <span class="code-box-sub">Fake Shaadi • Live Baraat</span>
-        </a>
 
-        <!-- Code 02 Box -->
-        <a href="festihunt.html" class="code-preview-box">
-          <div class="poster-aspect">
-            <img src="ec.img6.png" alt="Code 2: Winter Festihunt" onerror="this.src='https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80'">
-          </div>
-          <div class="code-box-meta">
-            <span class="code-box-title cinematic-font">Code 2: Winter Festihunt</span>
-            <span style="color:var(--accent-gold); font-weight:800;">→</span>
-          </div>
-          <span class="code-box-sub">Mystery Hunt • Bonfire Night</span>
-        </a>
-      </div>
+          <h1 class="font-serif font-medium text-[clamp(3.2rem,7.8vw,6.8rem)] leading-[0.94] tracking-[-0.02em] text-paper mb-8">
+            Born as human?<br />
+            <span class="italic text-gold">Let’s behave like one.</span>
+          </h1>
 
-      <!-- TRUST & VETTING PROTOCOLS -->
-      <div class="protocols-grid">
-        <div class="protocol-card">
-          <div class="protocol-num">PROTOCOL 01</div>
-          <h4>Strict Gender Balance</h4>
-          <p>Double-blind curation process ensuring 50:50 parity and a comfortable, organic social environment.</p>
-        </div>
-        <div class="protocol-card">
-          <div class="protocol-num">PROTOCOL 02</div>
-          <h4>Verified Entry Passes</h4>
-          <p>Zero unvetted walk-ins. Individual QR digital invites with mandatory on-ground security checks.</p>
-        </div>
-        <div class="protocol-card">
-          <div class="protocol-num">PROTOCOL 03</div>
-          <h4>Zero Harassment Charter</h4>
-          <p>Instant blacklist for any misconduct. Safe transit drop points & dedicated on-ground hosts.</p>
-        </div>
-      </div>
+          <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed mb-10">
+            An independent offline cultural collective in New Delhi. Curated film nights, unfiltered confession rooms, sunrise departures from Kashmere Gate, and city-wide hunts.
+          </p>
 
-      <!-- THE 300 PROMISE SHIELD -->
-      <div class="trust-shield-card">
-        <h3 class="cinematic-font">🛡️ The 300 Promise &amp; Transparent Condition</h3>
-        <p>This event comes alive strictly if we reach a threshold of 300 confirmed attendees. If the curated minimum of 300 is not unlocked, 100% of everyone's advance contribution is refunded within 48 hours to the original payment source. No processing deductions, zero awkward questions.</p>
-      </div>
-
-      <!-- INTERACTIVE FAQ ACCORDION -->
-      <div class="faq-section">
-        <div class="faq-header">
-          <span class="hub-eyebrow">CLEAR ANSWERS</span>
-          <h3 class="cinematic-font">Frequently Asked Questions</h3>
-        </div>
-
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Where are the exact venues hosted in Delhi?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            To preserve privacy and prevent gatecrashers, verified banquet and farmhouse coordinates (in South Delhi / Ridge areas) are dropped strictly 12 hours prior to the event directly via SMS to vetted passholders.
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" onclick="openRsvpModal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.2em] px-7 py-4 transition-colors cursor-pointer">
+              Reserve Your Place →
+            </button>
+            <a href="#lineup" class="rounded-full glass-clear hover:border-gold/60 text-paper font-mono text-xs uppercase tracking-[0.2em] px-7 py-4 transition-colors">
+              View Winter Lineup
+            </a>
           </div>
         </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Can I register as a solo crasher or with friends?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Over 65% of attendees register solo. Our formats are purposefully designed without awkward icebreakers—you are instantly integrated into festive squads or clue-solving syndicates.
-          </div>
-        </div>
+        <div class="lg:col-span-4 reveal visible">
+          <div class="glass-panel glass-sheen rounded-[28px] p-6 sm:p-7">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted pb-4 border-b hairline mb-5">
+              <span>Coordinates</span>
+              <span class="text-gold">28.6139° N, 77.2090° E</span>
+            </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>What is the dress code?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            For Code 01 (Elitecrashers): Maximalist Shaadi Glam / Kurta-Pajama / Velvet Bandhgalas / Sneakers welcome. For Code 02 (Winter Festihunt): Trenchcoats, winter layers, boots, and warm night attire.
-          </div>
-        </div>
-
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>How does the advance shagun refund work?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Your advance shagun acts as your seat reservation token. If the 300-capacity mark is not met by the deadline, automated reversals trigger within 2 working days.
+            <div class="space-y-4 text-sm">
+              <div class="flex justify-between items-baseline border-b hairline pb-3">
+                <span class="text-muted font-mono text-xs uppercase">Formats</span>
+                <span class="font-serif text-xl text-paper">04 Curated Rooms</span>
+              </div>
+              <div class="flex justify-between items-baseline border-b hairline pb-3">
+                <span class="text-muted font-mono text-xs uppercase">Next Departure</span>
+                <span class="font-serif text-xl text-gold">Jan 02 · 06:00 AM</span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-muted font-mono text-xs uppercase">Zones</span>
+                <span class="font-mono text-xs text-paper text-right">CP · HKV · Kashmere Gate</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==============================================
-         VIEW 2: RULES & POLICIES HUB
-         ============================================== -->
-    <section id="view-policy" class="view-panel">
-      <div class="policy-hub-header">
-        <span class="hub-eyebrow">GUIDELINES & SAFEGUARDS</span>
-        <h2 class="cinematic-font">Rules, FAQ & Return Policy</h2>
-        <p>Complete operational transparency governing Rihayi gatherings, conduct standards, and refunds.</p>
-      </div>
-
-      <div class="policy-grid">
-        <!-- Community Rules -->
-        <div class="policy-card">
-          <h3 class="cinematic-font">📜 Code of Conduct & Rules</h3>
-          <p>To maintain a high-vibe, safe, and comfortable environment for everyone, attendees must adhere to our community charter:</p>
-          <ul>
-            <li><strong>Zero Tolerance for Harassment:</strong> Unsolicited advances, non-consensual photography, or inappropriate behavior leads to immediate expulsion and permanent blacklisting.</li>
-            <li><strong>Confidentiality:</strong> Exact venue locations and private group coordinates are strictly confidential. Do not leak addresses publicly.</li>
-            <li><strong>Respectful Interaction:</strong> Rihayi is built for genuine offline social discovery. Keep an open mind, respect personal boundaries, and enjoy the night.</li>
-          </ul>
+    <!-- 3. MANIFESTO -->
+    <section id="manifesto" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-20 sm:py-28 border-b hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-3">01 / Ethos</span>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-paper">
+            Designed to end the <span class="italic">small-talk</span> loop.
+          </h2>
         </div>
 
-        <!-- FAQ Overview -->
-        <div class="policy-card">
-          <h3 class="cinematic-font">❓ Essential FAQs</h3>
-          <p><strong>Q: What happens if I miss the venue drop SMS?</strong><br>
-          A: Check your spam folder or reach out immediately through the Official Concierge button in the sidebar before doors open.</p>
-          <p style="margin-top: 10px;"><strong>Q: Are food and drinks included?</strong><br>
-          A: Yes! Standard passes include full access to the curated feast, beverages, and all interactive event programming.</p>
-        </div>
-
-        <!-- Return & Refund Policy -->
-        <div class="policy-card">
-          <h3 class="cinematic-font">🔄 Return & Refund Policy</h3>
-          <p>We maintain clear and fair terms regarding your registration shagun / contributions:</p>
-          <ul>
-            <li><strong>Threshold Cancellation:</strong> If our 300-attendee minimum threshold is not met, 100% of your contribution is refunded automatically within 48 hours.</li>
-            <li><strong>Personal Cancellations:</strong> Because passes are strictly identity-vetted and capacity is strictly capped at 300, personal ticket cancellations/refunds are evaluated on a case-by-case basis up to 5 days prior to the event date.</li>
-            <li><strong>Misconduct Forfeiture:</strong> Passes are instantly revoked without refund if a guest violates our Zero Harassment Charter or security protocols.</li>
-          </ul>
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="glass-panel glass-sheen rounded-[26px] p-6">
+            <div class="font-mono text-[11px] text-gold mb-3">I.</div>
+            <h3 class="font-serif text-2xl text-paper mb-2">Phones in pockets</h3>
+            <p class="text-sm text-muted leading-relaxed">Structured human play—charades, truth-and-lie interrogations, and shared clues—so strangers settle in fast.</p>
+          </div>
+          <div class="glass-panel glass-sheen rounded-[26px] p-6">
+            <div class="font-mono text-[11px] text-gold mb-3">II.</div>
+            <h3 class="font-serif text-2xl text-paper mb-2">Delhi-rooted</h3>
+            <p class="text-sm text-muted leading-relaxed">From winter morning buses at Kashmere Gate to chai debates and Old Delhi riddles, every detail fits the city.</p>
+          </div>
+          <div class="glass-panel glass-sheen rounded-[26px] p-6">
+            <div class="font-mono text-[11px] text-gold mb-3">III.</div>
+            <h3 class="font-serif text-2xl text-paper mb-2">Curated access</h3>
+            <p class="text-sm text-muted leading-relaxed">Venue pins are shared privately only with confirmed RSVPs, keeping rooms intimate and free of random walk-ins.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 4. FOUR EXPERIENCES (RECTANGULAR CURVY CARDS: ri.img2.png - ri.img5.png) -->
+    <section id="lineup" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-20 sm:py-28 border-b hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-3">02 / Winter Lineup</span>
+          <h2 class="font-serif text-4xl sm:text-6xl leading-none text-paper">Four ways to log off.</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" onclick="filterLineup('all', this)" class="lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors">All (04)</button>
+          <button type="button" onclick="filterLineup('eves', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors">Eves</button>
+          <button type="button" onclick="filterLineup('explorin', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors">Explorin Lyf</button>
+          <button type="button" onclick="filterLineup('rihunt', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors">Rihunt</button>
+        </div>
+      </div>
+
+      <div id="lineupList" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- ri.img2.png -->
+        <article data-cat="eves" onclick="openDossier('cinema-eve')" class="curvy-photo-card glass-sheen cursor-pointer min-h-[240px] flex flex-col justify-end">
+          <div class="card-bg" style="background-image: url('ri.img2.png');"></div>
+          <div class="card-scrim p-7 sm:p-8 flex flex-col justify-between h-full gap-6">
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+              <span class="text-gold">01 · Eves</span>
+              <span class="text-paper font-semibold">₹999 / person</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-3xl sm:text-4xl text-paper leading-tight">Cinema Eve</h3>
+              <p class="text-sm text-paper/80 mt-2 max-w-lg">Eight-step interactive film night: icebreakers, filmi dumb charades, snacks, antakshari &amp; a crowd-picked classic screening.</p>
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-gold pt-3 border-t hairline">
+              <span>Interactive Screening · Delhi</span>
+              <span>Dossier →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ri.img3.png -->
+        <article data-cat="eves" onclick="openDossier('wlwdj')" class="curvy-photo-card glass-sheen cursor-pointer min-h-[240px] flex flex-col justify-end">
+          <div class="card-bg" style="background-image: url('ri.img3.png');"></div>
+          <div class="card-scrim p-7 sm:p-8 flex flex-col justify-between h-full gap-6">
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+              <span class="text-gold">02 · Eves</span>
+              <span class="text-paper font-semibold">₹899 / person</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-3xl sm:text-4xl text-paper leading-tight">WL&amp;WDJ</h3>
+              <p class="text-sm text-paper/80 mt-2 max-w-lg"><em>We Listen and We Do Judge.</em> Two Lies One Truth interrogation, Confession Round, Stranger’s Court &amp; chai.</p>
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-gold pt-3 border-t hairline">
+              <span>Confession Night · Delhi</span>
+              <span>Dossier →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ri.img4.png -->
+        <article data-cat="explorin" onclick="openDossier('vrindavan')" class="curvy-photo-card glass-sheen cursor-pointer min-h-[240px] flex flex-col justify-end">
+          <div class="card-bg" style="background-image: url('ri.img4.png');"></div>
+          <div class="card-scrim p-7 sm:p-8 flex flex-col justify-between h-full gap-6">
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+              <span class="text-gold">03 · Explorin Lyf</span>
+              <span class="text-paper font-semibold">₹2,599 / person</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-3xl sm:text-4xl text-paper leading-tight">Vrindavan Daybreak</h3>
+              <p class="text-sm text-paper/80 mt-2 max-w-lg">Jan 2 · 6:00 AM Kashmere Gate departure to 11 PM–12 AM return. Meals, temples, ghats &amp; Yamuna boat ride.</p>
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-gold pt-3 border-t hairline">
+              <span>Full-Day Journey · Jan 02</span>
+              <span>Itinerary →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ri.img5.png -->
+        <article data-cat="rihunt" onclick="openDossier('code-hunt')" class="curvy-photo-card glass-sheen cursor-pointer min-h-[240px] flex flex-col justify-end">
+          <div class="card-bg" style="background-image: url('ri.img5.png');"></div>
+          <div class="card-scrim p-7 sm:p-8 flex flex-col justify-between h-full gap-6">
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+              <span class="text-gold">04 · Rihunt</span>
+              <span class="text-paper font-semibold">₹699 / person</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-3xl sm:text-4xl text-paper leading-tight">The 12-Hour Code Hunt</h3>
+              <p class="text-sm text-paper/80 mt-2 max-w-lg">City-wide Delhi treasure hunt: teams of 5, progressive riddles, surprise tasks, final lock &amp; mystery box reward.</p>
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-gold pt-3 border-t hairline">
+              <span>City Expedition · Teams of 5</span>
+              <span>Hunt Format →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. THREE PASS CARDS (ri.img6.png, ri.img7.png, ri.img8.png) -->
+    <section id="passes" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-20 sm:py-28 border-b hairline">
+      <div class="reveal">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-3">03 / Passes</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-paper mb-12">Transparent per-person access.</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="curvy-photo-card glass-sheen min-h-[360px] flex flex-col justify-end">
+            <div class="card-bg" style="background-image: url('ri.img6.png');"></div>
+            <div class="card-scrim p-8 flex flex-col justify-between h-full">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold mb-3">Subdivision I</div>
+                <h3 class="font-serif text-3xl text-paper mb-1">Eves</h3>
+                <div class="font-mono text-lg text-gold mb-6">₹899 – ₹999</div>
+                <ul class="space-y-3 text-sm text-paper/85 border-t hairline pt-5 mb-8">
+                  <li>Cinema Eve (₹999 / person)</li>
+                  <li>WL&amp;WDJ — Confessions &amp; Court (₹899 / person)</li>
+                  <li>Snacks, structured games &amp; curated room</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openRsvpModal('cinema-eve')" class="w-full rounded-full border hairline hover:bg-paper hover:text-obsidian font-mono text-xs uppercase tracking-[0.18em] py-3.5 transition-colors cursor-pointer">
+                Request Eves Pass →
+              </button>
+            </div>
+          </div>
+
+          <div class="curvy-photo-card glass-sheen min-h-[360px] flex flex-col justify-end border-gold/60">
+            <div class="card-bg" style="background-image: url('ri.img7.png');"></div>
+            <div class="card-scrim p-8 flex flex-col justify-between h-full">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold mb-3">Subdivision II · Featured</div>
+                <h3 class="font-serif text-3xl text-paper mb-1">Explorin Lyf</h3>
+                <div class="font-mono text-lg text-gold mb-6">₹2,599 / person</div>
+                <ul class="space-y-3 text-sm text-paper/90 border-t hairline pt-5 mb-8">
+                  <li>Vrindavan Daybreak (Jan 02)</li>
+                  <li>6:00 AM Kashmere Gate departure</li>
+                  <li>Round-trip transport, meals &amp; Yamuna boat ride</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openRsvpModal('vrindavan')" class="w-full rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.18em] py-3.5 transition-colors cursor-pointer">
+                Request Daybreak Pass →
+              </button>
+            </div>
+          </div>
+
+          <div class="curvy-photo-card glass-sheen min-h-[360px] flex flex-col justify-end">
+            <div class="card-bg" style="background-image: url('ri.img8.png');"></div>
+            <div class="card-scrim p-8 flex flex-col justify-between h-full">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold mb-3">Subdivision III</div>
+                <h3 class="font-serif text-3xl text-paper mb-1">Rihunt</h3>
+                <div class="font-mono text-lg text-gold mb-6">₹699 / person</div>
+                <ul class="space-y-3 text-sm text-paper/85 border-t hairline pt-5 mb-8">
+                  <li>The 12-Hour Code Hunt</li>
+                  <li>Teams of 5 across Delhi NCR</li>
+                  <li>Riddles, route tasks &amp; mystery box reward</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openRsvpModal('code-hunt')" class="w-full rounded-full border hairline hover:bg-paper hover:text-obsidian font-mono text-xs uppercase tracking-[0.18em] py-3.5 transition-colors cursor-pointer">
+                Request Hunt Pass →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECOND-LAST PART: NOTES / FAQ (ri.img9.png) -->
+    <section id="faq" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="curvy-photo-card reveal">
+        <div class="card-bg" style="background-image: url('ri.img9.png');"></div>
+        <div class="card-scrim p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4">
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-3">04 / Notes</span>
+            <h2 class="font-serif text-4xl text-paper">Before you arrive.</h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3">
+            <div class="faq-item glass-panel rounded-2xl px-6">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between text-left cursor-pointer">
+                <span class="font-serif text-2xl text-paper">Can I attend solo?</span>
+                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+              </button>
+              <div class="faq-body pb-5 text-sm text-muted leading-relaxed">
+                Yes. Most attendees arrive solo, and every format opens with structured icebreakers or team assignments so conversation starts naturally within the first 15 minutes.
+              </div>
+            </div>
+
+            <div class="faq-item glass-panel rounded-2xl px-6">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between text-left cursor-pointer">
+                <span class="font-serif text-2xl text-paper">When are exact Delhi venues shared?</span>
+                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+              </button>
+              <div class="faq-body pb-5 text-sm text-muted leading-relaxed">
+                Exact venue pins are shared privately with confirmed RSVPs on the WhatsApp Channel 24–48 hours before the gathering.
+              </div>
+            </div>
+
+            <div class="faq-item glass-panel rounded-2xl px-6">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between text-left cursor-pointer">
+                <span class="font-serif text-2xl text-paper">How does confirmation work?</span>
+                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+              </button>
+              <div class="faq-body pb-5 text-sm text-muted leading-relaxed">
+                Open Request Invite, enter your details, follow @vibe_rihayi on Instagram and join our WhatsApp Channel, then copy your RSVP summary for verification.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-</div>
 
-<!-- Mobile Bottom Bar -->
-<nav class="mobile-bottom-bar">
-  <button class="mobile-nav-btn active" id="m-nav-codes" onclick="switchTab('codes')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-    Codes
-  </button>
-  <a href="elitecrashers.html" class="mobile-nav-btn" id="m-nav-code01">
-    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
-    Code 01
-  </a>
-  <a href="festihunt.html" class="mobile-nav-btn" id="m-nav-code02">
-    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-    Code 02
-  </a>
-  <button class="mobile-nav-btn" id="m-nav-policy" onclick="switchTab('policy')">
-    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-    Rules & Policies
-  </button>
-</nav>
+  <!-- 7. LAST PART: FOOTER (ri.img10.png) -->
+  <footer class="relative overflow-hidden border-t hairline py-14 px-5 sm:px-8">
+    <div class="absolute inset-0 bg-cover bg-center opacity-35 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
+    <div class="relative z-10 glass-clear rounded-[28px] max-w-[1380px] mx-auto px-7 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="font-serif italic text-3xl text-gold mb-1">रि</div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">The R Collective · New Delhi · Born as human? Let’s behave like one...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram ↗</a>
+        <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">WhatsApp ↗</a>
+      </div>
+    </div>
+  </footer>
 
-<script>
-function switchTab(tabId) {
-  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById('view-' + tabId);
-  if (target) target.classList.add('active');
+  <!-- INDEX OVERLAY -->
+  <div id="indexOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexModal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-2xl p-6 sm:p-8 max-h-[86vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-3xl text-paper">Experience Index</h3>
+        <button type="button" onclick="closeIndexModal()" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer">✕</button>
+      </div>
+      <input id="indexSearchInput" type="text" oninput="filterIndexList()" placeholder="Search Cinema, Eves, Vrindavan, Hunt..." class="w-full rounded-2xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper placeholder:text-muted/60 mb-4 focus:outline-none focus:border-gold" />
+      <div id="indexList" class="divide-y hairline"></div>
+    </div>
+  </div>
 
-  document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
-  const desktopActive = document.getElementById('nav-' + tabId);
-  if (desktopActive) desktopActive.classList.add('active');
+  <!-- DOSSIER OVERLAY -->
+  <div id="dossierOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeDossier()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div id="dossierContent"></div>
+    </div>
+  </div>
 
-  document.querySelectorAll('.mobile-bottom-bar .mobile-nav-btn').forEach(b => b.classList.remove('active'));
-  const mobileActive = document.getElementById('m-nav-' + tabId);
-  if (mobileActive) mobileActive.classList.add('active');
+  <!-- RSVP OVERLAY -->
+  <div id="rsvpOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeRsvpModal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Request Access</span>
+          <h3 class="font-serif text-3xl text-paper mt-1">Join रि</h3>
+        </div>
+        <button type="button" onclick="closeRsvpModal()" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer">✕</button>
+      </div>
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+      <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4">
+        <div>
+          <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">
+            <span>Checklist</span>
+            <span id="rsvpProgressLabel" class="text-gold">0 / 5 Complete</span>
+          </div>
+          <div class="h-1 rounded-full bg-obsidian overflow-hidden">
+            <div id="rsvpProgressBar" class="h-full bg-gold transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
 
-function toggleFaq(el) {
-  el.classList.toggle('open');
-}
-</script>
+        <div>
+          <label for="rsvpExperience" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Experience</label>
+          <select id="rsvpExperience" class="w-full rounded-xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper focus:outline-none focus:border-gold">
+            <option value="Cinema Eve — ₹999" data-key="cinema-eve">Cinema Eve (Eves) — ₹999 / person</option>
+            <option value="WL&WDJ — ₹899" data-key="wlwdj">WL&WDJ (Eves) — ₹899 / person</option>
+            <option value="Vrindavan Daybreak — ₹2,599" data-key="vrindavan">Vrindavan Daybreak (Explorin Lyf) — ₹2,599 / person</option>
+            <option value="The 12-Hour Code Hunt — ₹699" data-key="code-hunt">The 12-Hour Code Hunt (Rihunt) — ₹699 / person</option>
+          </select>
+        </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="rsvpName" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Full Name *</label>
+            <input id="rsvpName" type="text" maxlength="80" required placeholder="Your full name" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper placeholder:text-muted/50 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="rsvpAge" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Age (16–99) *</label>
+            <input id="rsvpAge" type="number" min="16" max="99" required placeholder="22" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper placeholder:text-muted/50 focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="rsvpPhone" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Phone Number *</label>
+          <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper placeholder:text-muted/50 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-3">
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Required before submitting</div>
+          <label class="flex items-center gap-3 cursor-pointer text-sm">
+            <input id="followInsta" type="checkbox" onchange="validateRsvpForm()" class="gate-check" />
+            <span>I followed <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="text-gold underline">@vibe_rihayi on Instagram ↗</a></span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer text-sm">
+            <input id="followWhatsapp" type="checkbox" onchange="validateRsvpForm()" class="gate-check" />
+            <span>I joined the <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="text-gold underline">Rihayi WhatsApp Channel ↗</a></span>
+          </label>
+        </div>
+
+        <button id="rsvpSubmitBtn" type="submit" disabled class="w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-white/10 text-muted cursor-not-allowed transition-colors">
+          Submit RSVP →
+        </button>
+      </form>
+
+      <div id="rsvpSuccess" class="hidden text-center py-6 space-y-4">
+        <div class="font-serif text-4xl text-gold">✓</div>
+        <h4 class="font-serif text-3xl text-paper">RSVP Logged Locally</h4>
+        <p id="rsvpSummaryText" class="text-sm text-muted max-w-md mx-auto"></p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button type="button" onclick="copyRsvpSummary()" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer">Copy Summary</button>
+          <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="rounded-full border hairline hover:border-gold px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-paper">Open WhatsApp ↗</a>
+          <button type="button" onclick="resetRsvpForm()" class="rounded-full border hairline px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-paper cursor-pointer">New Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let latestRsvpSummary = '';
+
+    function updateIstClock() {
+      const el = document.getElementById('istClock');
+      if (!el) return;
+      try {
+        const t = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date()).toUpperCase();
+        el.textContent = `DEL · ${t} IST`;
+      } catch (e) { el.textContent = 'DELHI NCR'; }
+    }
+    updateIstClock();
+    setInterval(updateIstClock, 15000);
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.querySelectorAll('.glass-sheen').forEach(el => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      });
+    });
+
+    function filterLineup(cat, btn) {
+      document.querySelectorAll('.lineup-tab').forEach(b => {
+        b.className = 'lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors';
+      });
+      btn.className = 'lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer transition-colors';
+      document.querySelectorAll('#lineupList article').forEach(row => {
+        row.style.display = (cat === 'all' || row.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    const EXPERIENCES = {
+      'cinema-eve': {
+        id: 'cinema-eve',
+        title: 'Cinema Eve',
+        subdivision: 'Eves',
+        price: '₹999 / person',
+        tagline: 'An 8-step interactive film night built around shared reactions, music, and a crowd-picked classic.',
+        steps: [
+          '01. Welcome & Icebreakers – Introductions with fellow cinephiles.',
+          '02. Filmi Dumb Charades – Team-based movie guessing and acting.',
+          '03. Cinema Games – Iconic dialogues, characters, and scenes.',
+          '04. Snacks & Conversations – Refreshments arranged by Rihayi.',
+          '05. Antakshari – Musical battle across generations.',
+          '06. Movie Selection – Random pick from attendees’ choices.',
+          '07. The Grand Screening – Watch the selected film together.',
+          '08. Closing Moments – Pictures, conversations & new connections.'
+        ]
+      },
+      'wlwdj': {
+        id: 'wlwdj',
+        title: 'WL&WDJ',
+        subdivision: 'Eves',
+        price: '₹899 / person',
+        tagline: 'We Listen and We Do Judge. Two Lies One Truth interrogation, Confession Round, and Stranger’s Court.',
+        steps: [
+          '01. The Confession Round – Wildest, funniest, or most embarrassing stories.',
+          '02. Stranger’s Court – Strangers rule on your decisions.',
+          '03. Unsolicited Advice – Honest takes from people who don’t know you.',
+          '04. Tea & Gossips – Chaotic situations and shared stories.',
+          '05. Plot Twist Round – Unexpected twists with group guesses.',
+          '06. Last Confession (Anonymous) – One final anonymous confession.'
+        ]
+      },
+      'vrindavan': {
+        id: 'vrindavan',
+        title: 'Vrindavan Daybreak',
+        subdivision: 'Explorin Lyf',
+        price: '₹2,599 / person',
+        tagline: 'January 2 · 6:00 AM departure from Kashmere Gate, Delhi · 11:00 PM–12:00 AM return.',
+        steps: [
+          'Round-trip transport from Kashmere Gate, Delhi.',
+          'Breakfast, lunch, snacks & refreshments included.',
+          'Peaceful Yamuna boat ride experience.',
+          'Temple visits, sightseeing, streets & ghats.',
+          'Group activities, bonding games & evening prayers.'
+        ]
+      },
+      'code-hunt': {
+        id: 'code-hunt',
+        title: 'The 12-Hour Code Hunt',
+        subdivision: 'Rihunt',
+        price: '₹699 / person',
+        tagline: 'City-wide Delhi treasure hunt — teams of 5, clue decoding, surprise tasks, final lock & mystery box.',
+        steps: [
+          '01. Morning Assembly – Teams of 5 receive the opening mission.',
+          '02. The City Hunt – Explore Delhi locations and uncover hidden clues.',
+          '03. Crack the Code – Progressive riddles and brain teasers.',
+          '04. Surprise Tasks – Team challenges and twists along the route.',
+          '05. The Final Lock – Unlock the mystery box for the grand reward.'
+        ]
+      }
+    };
+
+    function openIndexModal() {
+      document.getElementById('indexSearchInput').value = '';
+      renderIndexList(Object.values(EXPERIENCES));
+      document.getElementById('indexOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeIndexModal() {
+      document.getElementById('indexOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function filterIndexList() {
+      const q = document.getElementById('indexSearchInput').value.toLowerCase().trim();
+      renderIndexList(Object.values(EXPERIENCES).filter(i =>
+        i.title.toLowerCase().includes(q) || i.subdivision.toLowerCase().includes(q) || i.tagline.toLowerCase().includes(q)
+      ));
+    }
+    function renderIndexList(items) {
+      const container = document.getElementById('indexList');
+      container.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'py-6 text-center text-sm text-muted';
+        empty.textContent = 'No matching experiences found.';
+        container.appendChild(empty);
+        return;
+      }
+      items.forEach(i => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full py-4 flex items-center justify-between text-left hover:text-gold transition-colors cursor-pointer';
+        btn.onclick = () => { closeIndexModal(); openDossier(i.id); };
+
+        const left = document.createElement('div');
+        const sub = document.createElement('span');
+        sub.className = 'font-mono text-[10px] uppercase tracking-[0.18em] text-gold';
+        sub.textContent = i.subdivision;
+        const title = document.createElement('div');
+        title.className = 'font-serif text-2xl';
+        title.textContent = i.title;
+        left.append(sub, title);
+
+        const price = document.createElement('span');
+        price.className = 'font-mono text-xs text-muted';
+        price.textContent = i.price;
+
+        btn.append(left, price);
+        container.appendChild(btn);
+      });
+    }
+
+    function openDossier(key) {
+      const item = EXPERIENCES[key];
+      if (!item) return;
+      const root = document.getElementById('dossierContent');
+      root.replaceChildren();
+
+      const header = document.createElement('div');
+      header.className = 'flex items-start justify-between gap-4 mb-5';
+      const titleWrap = document.createElement('div');
+      const sub = document.createElement('span');
+      sub.className = 'font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-1';
+      sub.textContent = item.subdivision;
+      const h3 = document.createElement('h3');
+      h3.className = 'font-serif text-4xl text-paper';
+      h3.textContent = item.title;
+      titleWrap.append(sub, h3);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer';
+      closeBtn.textContent = '✕';
+      closeBtn.onclick = closeDossier;
+      header.append(titleWrap, closeBtn);
+
+      const meta = document.createElement('div');
+      meta.className = 'flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b hairline';
+      const desc = document.createElement('p');
+      desc.className = 'text-sm text-muted max-w-md';
+      desc.textContent = item.tagline;
+      const price = document.createElement('span');
+      price.className = 'font-mono text-sm font-semibold text-gold';
+      price.textContent = item.price;
+      meta.append(desc, price);
+
+      const stepsWrap = document.createElement('div');
+      stepsWrap.className = 'space-y-2.5 mb-7';
+      item.steps.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'rounded-xl border hairline bg-obsidian/70 px-4 py-3 text-sm text-paper/90';
+        row.textContent = s;
+        stepsWrap.appendChild(row);
+      });
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = 'w-full rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 transition-colors cursor-pointer';
+      cta.textContent = 'Request Invite →';
+      cta.onclick = () => { closeDossier(); openRsvpModal(item.id); };
+
+      root.append(header, meta, stepsWrap, cta);
+      document.getElementById('dossierOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDossier() {
+      document.getElementById('dossierOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function openRsvpModal(key) {
+      const sel = document.getElementById('rsvpExperience');
+      if (key) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].dataset.key === key) { sel.selectedIndex = i; break; }
+        }
+      }
+      document.getElementById('rsvpForm').classList.remove('hidden');
+      document.getElementById('rsvpSuccess').classList.add('hidden');
+      validateRsvpForm();
+      document.getElementById('rsvpOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeRsvpModal() {
+      document.getElementById('rsvpOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function validateRsvpForm() {
+      const name = document.getElementById('rsvpName').value.trim();
+      const age = Number(document.getElementById('rsvpAge').value);
+      const phone = document.getElementById('rsvpPhone').value.replace(/\D/g, '');
+      const insta = document.getElementById('followInsta').checked;
+      const wa = document.getElementById('followWhatsapp').checked;
+      const checks = [name.length >= 2, age >= 16 && age <= 99, phone.length >= 10, insta, wa];
+      const count = checks.filter(Boolean).length;
+      document.getElementById('rsvpProgressBar').style.width = `${(count / 5) * 100}%`;
+      document.getElementById('rsvpProgressLabel').textContent = `${count} / 5 Complete`;
+      const btn = document.getElementById('rsvpSubmitBtn');
+      const ok = count === 5;
+      btn.disabled = !ok;
+      btn.className = ok
+        ? 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-gold hover:bg-paper text-obsidian cursor-pointer transition-colors'
+        : 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-white/10 text-muted cursor-not-allowed transition-colors';
+    }
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const exp = document.getElementById('rsvpExperience').value;
+      const name = document.getElementById('rsvpName').value.trim();
+      const age = document.getElementById('rsvpAge').value.trim();
+      const phone = document.getElementById('rsvpPhone').value.trim();
+
+      latestRsvpSummary = `Rihayi RSVP — ${exp} | Name: ${name} | Age: ${age} | Phone: ${phone} | IG & WhatsApp Verified`;
+      document.getElementById('rsvpSummaryText').textContent = `${name}, your RSVP for ${exp} is ready. Copy the summary or join the WhatsApp Channel to complete verification.`;
+
+      document.getElementById('rsvpForm').classList.add('hidden');
+      document.getElementById('rsvpSuccess').classList.remove('hidden');
+      if (typeof gtag === 'function') {
+        gtag('event', 'rsvp_submit', { event_category: 'engagement', event_label: exp });
+      }
+    }
+    function copyRsvpSummary() {
+      if (!latestRsvpSummary || !navigator.clipboard) return;
+      navigator.clipboard.writeText(latestRsvpSummary).catch(() => {});
+    }
+    function resetRsvpForm() {
+      latestRsvpSummary = '';
+      document.getElementById('rsvpForm').reset();
+      document.getElementById('rsvpForm').classList.remove('hidden');
+      document.getElementById('rsvpSuccess').classList.add('hidden');
+      validateRsvpForm();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeIndexModal(); closeDossier(); closeRsvpModal(); }
+    });
+  </script>
 </body>
 </html>
