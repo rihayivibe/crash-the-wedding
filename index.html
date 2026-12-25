@@ -62,6 +62,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Fast below-the-fold layout */
+    section[id] {
+      content-visibility: auto;
+      contain-intrinsic-size: 620px;
+    }
+
     /* Scroll-linked ri.img1.png monument strip */
     .page-bg-wrap {
       position: fixed;
@@ -75,11 +81,11 @@
     .page-bg-monument {
       position: absolute;
       left: 50%;
-      top: -28%;
-      width: min(92vw, 760px);
-      height: 156%;
+      top: -22%;
+      width: min(88vw, 680px);
+      height: 144%;
       background: url("ri.img1.png") center / cover no-repeat;
-      opacity: 0.42;
+      opacity: 0.36;
       transform: translate3d(-50%, 0%, 0);
       will-change: transform;
     }
@@ -88,50 +94,47 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(16, 15, 14, 0.18) 0%, rgba(16, 15, 14, 0.88) 82%),
-        linear-gradient(180deg, rgba(14, 13, 12, 0.58) 0%, rgba(14, 13, 12, 0.48) 50%, rgba(12, 12, 12, 0.82) 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(16, 15, 14, 0.2) 0%, rgba(16, 15, 14, 0.9) 84%),
+        linear-gradient(180deg, rgba(14, 13, 12, 0.65) 0%, rgba(14, 13, 12, 0.55) 50%, rgba(12, 12, 12, 0.86) 100%);
     }
 
     .hairline { border-color: var(--line); }
 
+    /* Balanced glass (lightweight for smooth mobile & laptop scroll) */
     .glass-clear {
-      background: rgba(20, 20, 22, 0.64);
-      backdrop-filter: blur(14px) saturate(155%);
-      -webkit-backdrop-filter: blur(14px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 34px rgba(0, 0, 0, 0.45);
+      background: rgba(20, 20, 22, 0.76);
+      backdrop-filter: blur(8px) saturate(135%);
+      -webkit-backdrop-filter: blur(8px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
     .glass-panel {
       position: relative;
-      background: linear-gradient(155deg, rgba(30, 29, 28, 0.84) 0%, rgba(15, 15, 16, 0.92) 100%);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 26px 64px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(155deg, rgba(30, 29, 28, 0.9) 0%, rgba(15, 15, 16, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
 
     /* Full-poster cards: title + price ONLY below */
     .poster-card {
-      border-radius: 24px;
-      border: 1px solid rgba(242, 237, 228, 0.18);
-      background: rgba(16, 15, 14, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid rgba(242, 237, 228, 0.16);
+      background: rgba(16, 15, 14, 0.9);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .poster-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(226, 176, 103, 0.72);
+      transform: translateY(-3px);
+      border-color: rgba(226, 176, 103, 0.7);
     }
 
     .poster-frame {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 5;
       background: #0B0B0B;
       display: flex;
       align-items: center;
@@ -148,10 +151,10 @@
 
     .notes-frame {
       position: relative;
-      border-radius: 28px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid rgba(242, 237, 228, 0.2);
-      background: rgba(16, 15, 14, 0.84);
+      border: 1px solid rgba(242, 237, 228, 0.18);
+      background: rgba(16, 15, 14, 0.9);
     }
 
     .notes-frame::before {
@@ -159,19 +162,19 @@
       position: absolute;
       inset: 0;
       background: url('ri.img9.png') center / cover no-repeat;
-      opacity: 0.22;
+      opacity: 0.18;
       pointer-events: none;
     }
 
-    .overlay { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .overlay { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .overlay.active { opacity: 1; pointer-events: auto; }
-    .overlay-panel { transform: translateY(14px) scale(0.98); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .overlay-panel { transform: translateY(10px) scale(0.99); transition: transform 0.22s ease; }
     .overlay.active .overlay-panel { transform: translateY(0) scale(1); }
 
     .faq-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
+      transition: grid-template-rows 0.25s ease;
     }
     .faq-body > div { overflow: hidden; }
     .faq-item.open .faq-body { grid-template-rows: 1fr; }
@@ -180,9 +183,9 @@
     .gate-check {
       appearance: none;
       -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
       border: 1px solid rgba(242, 237, 228, 0.35);
       background: transparent;
       cursor: pointer;
@@ -191,10 +194,10 @@
     }
     .gate-check::before {
       content: '';
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       transform: scale(0);
-      transition: transform 0.15s ease;
+      transition: transform 0.14s ease;
       background: #121212;
       clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     }
@@ -206,25 +209,27 @@
   </style>
 </head>
 <body class="bg-obsidian text-paper selection:bg-gold selection:text-obsidian">
-  <!-- INTRO SPLASH: video.mp4 -->
-  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian flex items-center justify-center transition-opacity duration-700 ease-out">
-    <video
-      id="introVideo"
-      src="video.mp4"
-      autoplay
-      muted
-      playsinline
-      preload="auto"
-      class="w-full h-full object-cover"
-    ></video>
+  <!-- INTRO SPLASH: balanced frame on both mobile & laptop -->
+  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-500 ease-out">
+    <div class="glass-panel rounded-3xl w-full max-w-[92vw] sm:max-w-[680px] lg:max-w-[820px] max-h-[76dvh] flex items-center justify-center p-2 sm:p-3">
+      <video
+        id="introVideo"
+        src="video.mp4"
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        class="w-full max-h-[70dvh] rounded-2xl object-contain bg-black"
+      ></video>
+    </div>
 
     <button
       type="button"
       id="skipIntroBtn"
       onclick="dismissIntro(true)"
-      class="fixed top-5 right-5 z-10 rounded-full glass-clear px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper hover:border-gold cursor-pointer"
+      class="fixed top-4 right-4 z-10 rounded-full glass-clear px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-paper hover:border-gold cursor-pointer"
     >
-      Skip →
+      Enter Site →
     </button>
   </div>
 
@@ -235,77 +240,76 @@
   </div>
 
   <!-- 1. TOPBAR -->
-  <header class="fixed top-3 left-0 right-0 z-40 px-4 sm:px-6">
-    <div class="glass-clear max-w-[1380px] mx-auto rounded-full px-5 sm:px-7 py-2 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 shrink-0">
-        <span class="font-serif italic text-3xl tracking-tight text-gold leading-none">रि</span>
-        <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-muted border-l hairline pl-3">
+  <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6">
+    <div class="glass-clear max-w-[1240px] mx-auto rounded-full px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="font-serif italic text-2xl sm:text-3xl tracking-tight text-gold leading-none">रि</span>
+        <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-muted border-l hairline pl-3">
           The R Collective
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+      <nav class="hidden md:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
         <a href="#lineup" class="hover:text-paper transition-colors">Lineup</a>
         <a href="#passes" class="hover:text-paper transition-colors">Passes</a>
         <a href="#faq" class="hover:text-paper transition-colors">Notes</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <span class="hidden lg:inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
           <span class="w-1.5 h-1.5 rounded-full bg-gold pulse-live"></span>
           <span id="istClock">DEL · --:-- IST</span>
         </span>
-        <!-- Search icon only -->
         <button type="button" onclick="openIndexModal()" aria-label="Search experiences" title="Search experiences" class="rounded-full border hairline hover:border-gold/70 bg-white/[0.04] text-paper w-9 h-9 flex items-center justify-center transition-colors cursor-pointer">
           <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
           </svg>
         </button>
-        <button type="button" onclick="openPortal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] px-4 py-2 transition-colors cursor-pointer">
-          Request Invite
+        <button type="button" onclick="openPortal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.16em] px-3.5 sm:px-4 py-2 transition-colors cursor-pointer">
+          Invite
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 pt-24">
+  <main id="top" class="relative z-10 pt-20 sm:pt-24">
     <!-- 2. HERO -->
-    <section class="max-w-[1380px] mx-auto px-5 sm:px-8 pt-12 sm:pt-18 pb-16 border-b hairline">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+    <section class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-12 sm:pb-16 border-b hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-end">
         <div class="lg:col-span-8">
-          <div class="font-mono text-[11px] uppercase tracking-[0.24em] text-gold mb-5 flex items-center gap-3">
+          <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold mb-3 sm:mb-4 flex items-center gap-2.5">
             <span>Winter 2026</span>
-            <span class="w-10 h-px bg-gold/60"></span>
+            <span class="w-8 h-px bg-gold/60"></span>
             <span>Delhi NCR</span>
           </div>
-          <h1 class="font-serif font-medium text-[clamp(3.2rem,7.8vw,6.6rem)] leading-[0.94] tracking-[-0.02em] text-paper mb-6">
+          <h1 class="font-serif font-medium text-[clamp(2.25rem,6.8vw,4.75rem)] leading-[0.98] tracking-[-0.02em] text-paper mb-5 sm:mb-6">
             Born as human?<br />
             <span class="italic text-gold">Let’s behave like one.</span>
           </h1>
-          <div class="flex flex-wrap items-center gap-4">
-            <button type="button" onclick="openPortal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.2em] px-7 py-4 transition-colors cursor-pointer">
-              Reserve Your Place →
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openPortal('cinema-eve')" class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[11px] uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer">
+              Reserve Place →
             </button>
-            <a href="#lineup" class="rounded-full glass-clear hover:border-gold/60 text-paper font-mono text-xs uppercase tracking-[0.2em] px-7 py-4 transition-colors">
-              View Lineup
+            <a href="#lineup" class="rounded-full glass-clear hover:border-gold/60 text-paper font-mono text-[11px] uppercase tracking-[0.18em] px-6 py-3.5 transition-colors">
+              Lineup
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-4">
-          <div class="glass-panel rounded-[26px] p-6 space-y-3 text-sm">
-            <div class="flex justify-between items-baseline border-b hairline pb-3">
-              <span class="text-muted font-mono text-xs uppercase">Group Size</span>
-              <span class="font-serif text-xl text-gold">15–30 People</span>
+          <div class="glass-panel rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex justify-between items-baseline border-b hairline pb-2.5">
+              <span class="text-muted font-mono text-[11px] uppercase">Group Size</span>
+              <span class="font-serif text-lg text-gold">15–30 People</span>
             </div>
-            <div class="flex justify-between items-baseline border-b hairline pb-3">
-              <span class="text-muted font-mono text-xs uppercase">Safety</span>
-              <span class="font-mono text-xs text-paper">ID + Female Facilitator</span>
+            <div class="flex justify-between items-baseline border-b hairline pb-2.5">
+              <span class="text-muted font-mono text-[11px] uppercase">Safety</span>
+              <span class="font-mono text-[11px] text-paper">ID + Female Lead</span>
             </div>
             <div class="flex justify-between items-baseline">
-              <span class="text-muted font-mono text-xs uppercase">Venues</span>
-              <span class="font-mono text-xs text-paper">WhatsApp Confirmed</span>
+              <span class="text-muted font-mono text-[11px] uppercase">Venues</span>
+              <span class="font-mono text-[11px] text-paper">WhatsApp Confirmed</span>
             </div>
           </div>
         </div>
@@ -313,166 +317,166 @@
     </section>
 
     <!-- 3. FOUR EXPERIENCES (ri.img2.png - ri.img5.png): TITLE & PRICE ONLY BELOW -->
-    <section id="lineup" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-18 sm:py-24 border-b hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <section id="lineup" class="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-b hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-2">01 / Experiences</span>
-          <h2 class="font-serif text-4xl sm:text-5xl leading-none text-paper">Four curated formats.</h2>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-1.5">01 / Experiences</span>
+          <h2 class="font-serif text-3xl sm:text-4xl leading-none text-paper">Four curated formats.</h2>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="filterLineup('all', this)" class="lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer">All</button>
-          <button type="button" onclick="filterLineup('eves', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer">Eves</button>
-          <button type="button" onclick="filterLineup('explorin', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer">Explorin Lyf</button>
-          <button type="button" onclick="filterLineup('rihunt', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer">Rihunt</button>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="filterLineup('all', this)" class="lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer">All</button>
+          <button type="button" onclick="filterLineup('eves', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer">Eves</button>
+          <button type="button" onclick="filterLineup('explorin', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer">Explorin Lyf</button>
+          <button type="button" onclick="filterLineup('rihunt', this)" class="lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer">Rihunt</button>
         </div>
       </div>
 
-      <div id="lineupList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div id="lineupList" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <article data-cat="eves" onclick="openPortal('cinema-eve')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img2.png" alt="Cinema Eve poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-4 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-2xl text-paper">Cinema Eve</h3>
-            <span class="font-mono text-xs font-semibold text-gold">₹999</span>
+          <div class="poster-frame"><img src="ri.img2.png" alt="Cinema Eve poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-lg sm:text-xl text-paper truncate">Cinema Eve</h3>
+            <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹999</span>
           </div>
         </article>
 
         <article data-cat="eves" onclick="openPortal('wlwdj')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img3.png" alt="WL&WDJ poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-4 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-2xl text-paper">WL&amp;WDJ</h3>
-            <span class="font-mono text-xs font-semibold text-gold">₹899</span>
+          <div class="poster-frame"><img src="ri.img3.png" alt="WL&WDJ poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-lg sm:text-xl text-paper truncate">WL&amp;WDJ</h3>
+            <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹899</span>
           </div>
         </article>
 
         <article data-cat="explorin" onclick="openPortal('vrindavan')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-4 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-2xl text-paper">Vrindavan Daybreak</h3>
-            <span class="font-mono text-xs font-semibold text-gold">₹2,599</span>
+          <div class="poster-frame"><img src="ri.img4.png" alt="Vrindavan Daybreak poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-lg sm:text-xl text-paper truncate">Vrindavan Daybreak</h3>
+            <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹2,599</span>
           </div>
         </article>
 
         <article data-cat="rihunt" onclick="openPortal('code-hunt')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-4 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-2xl text-paper">12-Hour Code Hunt</h3>
-            <span class="font-mono text-xs font-semibold text-gold">₹699</span>
+          <div class="poster-frame"><img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-lg sm:text-xl text-paper truncate">12-Hour Code Hunt</h3>
+            <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹699</span>
           </div>
         </article>
       </div>
     </section>
 
     <!-- 4. THREE PASS POSTERS (ri.img6.png - ri.img8.png): TITLE & PRICE ONLY BELOW -->
-    <section id="passes" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-18 sm:py-24 border-b hairline">
-      <div class="mb-10">
-        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-2">02 / Passes</span>
-        <h2 class="font-serif text-4xl sm:text-5xl text-paper">Subdivision passes.</h2>
+    <section id="passes" class="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-b hairline">
+      <div class="mb-7">
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-1.5">02 / Passes</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-paper">Subdivision passes.</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
         <article onclick="openPortal('cinema-eve')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img6.png" alt="Eves pass poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-6 py-5 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-3xl text-paper">Eves</h3>
-            <span class="font-mono text-sm font-semibold text-gold">₹899 – ₹999</span>
+          <div class="poster-frame"><img src="ri.img6.png" alt="Eves pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-xl sm:text-2xl text-paper">Eves</h3>
+            <span class="font-mono text-xs font-semibold text-gold">₹899 – ₹999</span>
           </div>
         </article>
 
         <article onclick="openPortal('vrindavan')" class="poster-card border-gold/60">
-          <div class="poster-frame"><img src="ri.img7.png" alt="Explorin Lyf pass poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-6 py-5 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-3xl text-paper">Explorin Lyf</h3>
-            <span class="font-mono text-sm font-semibold text-gold">₹2,599</span>
+          <div class="poster-frame"><img src="ri.img7.png" alt="Explorin Lyf pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-xl sm:text-2xl text-paper">Explorin Lyf</h3>
+            <span class="font-mono text-xs font-semibold text-gold">₹2,599</span>
           </div>
         </article>
 
         <article onclick="openPortal('code-hunt')" class="poster-card">
-          <div class="poster-frame"><img src="ri.img8.png" alt="Rihunt pass poster" loading="lazy" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-6 py-5 flex items-center justify-between gap-3 border-t hairline">
-            <h3 class="font-serif text-3xl text-paper">Rihunt</h3>
-            <span class="font-mono text-sm font-semibold text-gold">₹699</span>
+          <div class="poster-frame"><img src="ri.img8.png" alt="Rihunt pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+            <h3 class="font-serif text-xl sm:text-2xl text-paper">Rihunt</h3>
+            <span class="font-mono text-xs font-semibold text-gold">₹699</span>
           </div>
         </article>
       </div>
     </section>
 
     <!-- 5. 03 / NOTES: 6 CONSECUTIVE Q&As (ri.img9.png backdrop) -->
-    <section id="faq" class="max-w-[1380px] mx-auto px-5 sm:px-8 py-18 sm:py-24">
-      <div class="notes-frame p-7 sm:p-12">
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-4 lg:sticky lg:top-28">
-            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block mb-3">03 / Notes</span>
-            <h2 class="font-serif text-4xl sm:text-5xl text-paper leading-tight">Before you arrive.</h2>
+    <section id="faq" class="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="notes-frame p-5 sm:p-9">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-24">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-2">03 / Notes</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-paper leading-tight">Before you arrive.</h2>
           </div>
 
-          <div class="lg:col-span-8 space-y-3">
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">1. Is it safe for females / women?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+          <div class="lg:col-span-8 space-y-2.5">
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">1. Is it safe for females / women?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Yes—we personally verify the identity of individuals before giving entry, and there is always a female facilitator in every experience so every woman feels safe and can comfortably enjoy all activities.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">2. Can I come with a couple or solo?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">2. Can I come with a couple or solo?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Yes—these experiences are open to all people (solo, friends, and couples) except creeps.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">3. Where are the exact Delhi venues shared?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">3. Where are the exact Delhi venues shared?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Once you join the WhatsApp Channel, details are put out there; once you show interest, you can commit your presence and we personally confirm your entry.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">4. How many people join each experience?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">4. How many people join each experience?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Each room is kept at 15–30 people so everyone participates naturally without crowding.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">5. How do I confirm my spot?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">5. How do I confirm my spot?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Tap any poster to open the portal, fill your details, follow @vibe_rihayi on Instagram and join the WhatsApp Channel, then copy your summary.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item glass-panel rounded-2xl px-6">
-              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                <span class="font-serif text-2xl text-paper">6. What if I am quiet or attending for the first time?</span>
-                <span class="faq-plus font-mono text-xl text-gold transition-transform">+</span>
+            <div class="faq-item glass-panel rounded-xl px-5">
+              <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                <span class="font-serif text-xl text-paper">6. What if I am quiet or attending for the first time?</span>
+                <span class="faq-plus font-mono text-lg text-gold transition-transform">+</span>
               </button>
               <div class="faq-body">
-                <div class="pb-5 text-sm text-muted leading-relaxed">
+                <div class="pb-4 text-xs sm:text-sm text-muted leading-relaxed">
                   Every format starts with host-led icebreakers and games so you can warm up at your own pace.
                 </div>
               </div>
@@ -484,26 +488,19 @@
   </main>
 
   <!-- 6. FOOTER (ri.img10.png background, Rules & Policy, Connect, Delhi pin, Contact mailto draft) -->
-  <footer class="relative z-10 border-t hairline py-16 px-5 sm:px-8 bg-obsidian/80 overflow-hidden">
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 bg-cover bg-center opacity-35 pointer-events-none"
-      style="background-image: url('ri.img10.png');"
-    ></div>
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/60 pointer-events-none"
-    ></div>
+  <footer class="relative z-10 border-t hairline py-12 px-4 sm:px-6 bg-obsidian/85 overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/65 pointer-events-none"></div>
 
-    <div class="relative z-10 glass-clear rounded-[32px] max-w-[1380px] mx-auto px-7 sm:px-10 py-10 sm:py-12">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b hairline">
-        <div class="md:col-span-5 space-y-4">
-          <div class="font-serif italic text-4xl sm:text-5xl text-gold leading-none">रि</div>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted leading-relaxed">
+    <div class="relative z-10 glass-clear rounded-3xl max-w-[1240px] mx-auto px-6 sm:px-8 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b hairline">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-serif italic text-3xl sm:text-4xl text-gold leading-none">रि</div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
             The R Collective · Born as human? Let’s behave like one...
           </p>
-          <div class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.05] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-paper">
-            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.05] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper">
+            <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z" />
               <circle cx="12" cy="9.5" r="2.5" />
             </svg>
@@ -511,47 +508,31 @@
           </div>
         </div>
 
-        <div class="md:col-span-4 space-y-3">
-          <h3 class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Connect</h3>
-          <ul class="space-y-2.5 text-sm text-muted">
-            <li>
-              <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
-                Instagram (@vibe_rihayi) ↗
-              </a>
-            </li>
-            <li>
-              <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
-                WhatsApp Channel ↗
-              </a>
-            </li>
-            <li class="pt-1 flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.16em]">
-              <button type="button" onclick="openPolicyModal('rules')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">
-                Rules
-              </button>
-              <button type="button" onclick="openPolicyModal('policy')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">
-                Policy
-              </button>
+        <div class="md:col-span-4 space-y-2.5">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Connect</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-muted">
+            <li><a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram (@vibe_rihayi) ↗</a></li>
+            <li><a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">WhatsApp Channel ↗</a></li>
+            <li class="pt-1 flex gap-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <button type="button" onclick="openPolicyModal('rules')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">Rules</button>
+              <button type="button" onclick="openPolicyModal('policy')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">Policy</button>
             </li>
           </ul>
         </div>
 
-        <div class="md:col-span-3 space-y-3">
-          <h3 class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Contact</h3>
+        <div class="md:col-span-3 space-y-2.5">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Contact</h3>
           <p class="font-mono text-xs text-paper break-all">rihayivibe@gmail.com</p>
-          <p class="text-xs text-muted leading-relaxed">
-            Opens your mail app with a pre-filled subject and draft message.
-          </p>
           <a
-            id="footerMailtoDraft"
-            href="mailto:rihayivibe@gmail.com?subject=Rihayi%20%28Delhi%20NCR%29%20%E2%80%94%20Inquiry%20%26%20Entry%20Request&body=Hi%20Rihayi%20Team%2C%0A%0AI%20would%20like%20to%20connect%20regarding%20an%20upcoming%20experience%20in%20Delhi%20NCR.%0A%0AName%3A%20%0AAge%3A%20%0APhone%3A%20%0APreferred%20Format%20%28Cinema%20Eve%20%2F%20WL%26WDJ%20%2F%20Vrindavan%20Daybreak%20%2F%2012-Hour%20Code%20Hunt%29%3A%20%0A%0AThank%20you."
-            class="inline-flex items-center justify-center rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[11px] uppercase tracking-[0.18em] px-5 py-3 transition-colors"
+            href="mailto:rihayivibe@gmail.com?subject=Rihayi%20%28Delhi%20NCR%29%20%E2%80%94%20Inquiry%20%26%20Entry%20Request&body=Hi%20Rihayi%20Team%2C%0A%0AI%20would%20like%20to%20connect%20regarding%20an%20upcoming%20experience%20in%20Delhi%20NCR.%0A%0AName%3A%20%0AAge%3A%20%0APhone%3A%20%0APreferred%20Format%3A%20%0A%0AThank%20you."
+            class="inline-flex items-center justify-center rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] px-4 py-2.5 transition-colors"
           >
             Draft Email ↗
           </a>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+      <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         <span>© 2026 रि · The R Collective</span>
         <span>Verified Entry · Female Facilitator On-Site</span>
       </div>
@@ -559,54 +540,54 @@
   </footer>
 
   <!-- SEARCH MODAL -->
-  <div id="indexOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexModal()">
-    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-2xl p-6 sm:p-8 max-h-[86vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-5">
-        <h3 class="font-serif text-3xl text-paper">Search</h3>
-        <button type="button" onclick="closeIndexModal()" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer">✕</button>
+  <div id="indexOverlay" class="overlay fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexModal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl text-paper">Search</h3>
+        <button type="button" onclick="closeIndexModal()" class="rounded-full border hairline w-8 h-8 text-paper hover:border-gold cursor-pointer">✕</button>
       </div>
-      <input id="indexSearchInput" type="text" oninput="filterIndexList()" placeholder="Cinema, WL&WDJ, Vrindavan, Code Hunt..." class="w-full rounded-2xl border hairline bg-obsidian/80 px-4 py-3 text-sm text-paper placeholder:text-muted/60 mb-4 focus:outline-none focus:border-gold" />
+      <input id="indexSearchInput" type="text" oninput="filterIndexList()" placeholder="Cinema, WL&WDJ, Vrindavan, Code Hunt..." class="w-full rounded-xl border hairline bg-obsidian px-4 py-2.5 text-sm text-paper mb-3 focus:outline-none focus:border-gold" />
       <div id="indexList" class="divide-y hairline"></div>
     </div>
   </div>
 
   <!-- UNIFIED PORTAL MODAL -->
-  <div id="portalOverlay" class="overlay fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closePortal()">
-    <div class="overlay-panel glass-panel rounded-[28px] w-full max-w-5xl max-h-[92vh] overflow-y-auto p-6 sm:p-8">
-      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b hairline">
+  <div id="portalOverlay" class="overlay fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closePortal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b hairline">
         <div>
-          <span id="portalSubdivision" class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold block mb-1"></span>
-          <h3 id="portalTitle" class="font-serif text-3xl sm:text-4xl text-paper"></h3>
+          <span id="portalSubdivision" class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-1"></span>
+          <h3 id="portalTitle" class="font-serif text-2xl sm:text-3xl text-paper"></h3>
         </div>
-        <button type="button" onclick="closePortal()" aria-label="Close portal" class="rounded-full border hairline w-10 h-10 text-paper hover:border-gold shrink-0 cursor-pointer">✕</button>
+        <button type="button" onclick="closePortal()" aria-label="Close portal" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold shrink-0 cursor-pointer">✕</button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-6 space-y-5">
-          <div class="rounded-2xl overflow-hidden border hairline bg-[#0B0B0B] aspect-[3/4] max-h-[420px] flex items-center justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-2xl overflow-hidden border hairline bg-[#0B0B0B] aspect-[4/5] max-h-[340px] flex items-center justify-center">
             <img id="portalPoster" src="" alt="" class="w-full h-full object-contain" />
           </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="rounded-xl border hairline bg-obsidian/70 p-3">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-muted mb-1">Format</div>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+              <div class="font-mono text-[9px] uppercase text-muted mb-0.5">Format</div>
               <div id="portalFormat" class="text-xs font-semibold text-paper"></div>
             </div>
-            <div class="rounded-xl border hairline bg-obsidian/70 p-3">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-muted mb-1">People</div>
+            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+              <div class="font-mono text-[9px] uppercase text-muted mb-0.5">People</div>
               <div id="portalPeople" class="text-xs font-semibold text-gold"></div>
             </div>
-            <div class="rounded-xl border hairline bg-obsidian/70 p-3">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-muted mb-1">Price</div>
+            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+              <div class="font-mono text-[9px] uppercase text-muted mb-0.5">Price</div>
               <div id="portalPrice" class="text-xs font-semibold text-paper"></div>
             </div>
           </div>
-          <div id="portalSteps" class="space-y-2"></div>
+          <div id="portalSteps" class="space-y-1.5"></div>
         </div>
 
-        <div class="lg:col-span-6 rounded-2xl border hairline bg-obsidian/75 p-5 sm:p-6">
-          <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4">
+        <div class="lg:col-span-6 rounded-2xl border hairline bg-obsidian/90 p-5">
+          <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-3.5">
             <div>
-              <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">
+              <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">
                 <span>Checklist</span>
                 <span id="rsvpProgressLabel" class="text-gold">0 / 5 Complete</span>
               </div>
@@ -616,8 +597,8 @@
             </div>
 
             <div>
-              <label for="rsvpExperience" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Experience</label>
-              <select id="rsvpExperience" onchange="syncPortalFromSelect()" class="w-full rounded-xl border hairline bg-charcoal px-4 py-3 text-sm text-paper focus:outline-none focus:border-gold">
+              <label for="rsvpExperience" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Experience</label>
+              <select id="rsvpExperience" onchange="syncPortalFromSelect()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold">
                 <option value="Cinema Eve — ₹999" data-key="cinema-eve">Cinema Eve — ₹999</option>
                 <option value="WL&WDJ — ₹899" data-key="wlwdj">WL&WDJ — ₹899</option>
                 <option value="Vrindavan Daybreak — ₹2,599" data-key="vrindavan">Vrindavan Daybreak — ₹2,599</option>
@@ -627,44 +608,42 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2">
-                <label for="rsvpName" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Name *</label>
-                <input id="rsvpName" type="text" maxlength="80" required placeholder="Your name" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-4 py-3 text-sm text-paper focus:outline-none focus:border-gold" />
+                <label for="rsvpName" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Name *</label>
+                <input id="rsvpName" type="text" maxlength="80" required placeholder="Your name" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
               </div>
               <div>
-                <label for="rsvpAge" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Age (16–99) *</label>
-                <input id="rsvpAge" type="number" min="16" max="99" required placeholder="22" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-4 py-3 text-sm text-paper focus:outline-none focus:border-gold" />
+                <label for="rsvpAge" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Age *</label>
+                <input id="rsvpAge" type="number" min="16" max="99" required placeholder="22" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
               </div>
             </div>
 
             <div>
-              <label for="rsvpPhone" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1.5">Phone *</label>
-              <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-4 py-3 text-sm text-paper focus:outline-none focus:border-gold" />
+              <label for="rsvpPhone" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Phone *</label>
+              <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
             </div>
 
-            <div class="rounded-xl border hairline bg-charcoal/80 p-4 space-y-3">
-              <label class="flex items-center gap-3 cursor-pointer text-sm">
+            <div class="rounded-xl border hairline bg-charcoal/80 p-3.5 space-y-2.5">
+              <label class="flex items-center gap-3 cursor-pointer text-xs sm:text-sm">
                 <input id="followInsta" type="checkbox" onchange="validateRsvpForm()" class="gate-check" />
                 <span>Followed <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="text-gold underline">@vibe_rihayi ↗</a></span>
               </label>
-              <label class="flex items-center gap-3 cursor-pointer text-sm">
+              <label class="flex items-center gap-3 cursor-pointer text-xs sm:text-sm">
                 <input id="followWhatsapp" type="checkbox" onchange="validateRsvpForm()" class="gate-check" />
                 <span>Joined <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="text-gold underline">WhatsApp Channel ↗</a></span>
               </label>
             </div>
 
-            <button id="rsvpSubmitBtn" type="submit" disabled class="w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-white/10 text-muted cursor-not-allowed transition-colors">
+            <button id="rsvpSubmitBtn" type="submit" disabled class="w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-3.5 bg-white/10 text-muted cursor-not-allowed">
               Continue →
             </button>
           </form>
 
-          <div id="rsvpSuccess" class="hidden text-center py-8 space-y-4">
-            <div class="font-serif text-4xl text-gold">✓</div>
-            <p id="rsvpSummaryText" class="text-sm text-muted"></p>
-            <div class="flex flex-col gap-3 pt-2">
-              <button type="button" onclick="copyRsvpSummary()" class="w-full rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.18em] px-6 py-3.5 cursor-pointer">Copy Summary</button>
-              <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="w-full rounded-full border hairline hover:border-gold px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-paper">WhatsApp Channel ↗</a>
-              <button type="button" onclick="resetRsvpForm()" class="w-full rounded-full border hairline px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-muted hover:text-paper cursor-pointer">Reset</button>
-            </div>
+          <div id="rsvpSuccess" class="hidden text-center py-6 space-y-3">
+            <div class="font-serif text-3xl text-gold">✓</div>
+            <p id="rsvpSummaryText" class="text-xs sm:text-sm text-muted"></p>
+            <button type="button" onclick="copyRsvpSummary()" class="w-full rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-xs uppercase tracking-[0.18em] px-5 py-3 cursor-pointer">Copy Summary</button>
+            <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="block w-full rounded-full border hairline hover:border-gold px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper">WhatsApp Channel ↗</a>
+            <button type="button" onclick="resetRsvpForm()" class="w-full rounded-full border hairline px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-muted hover:text-paper cursor-pointer">Reset</button>
           </div>
         </div>
       </div>
@@ -672,18 +651,17 @@
   </div>
 
   <!-- RULES & POLICY MODAL -->
-  <div id="policyOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closePolicyModal()">
-    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-5">
-        <h3 id="policyTitle" class="font-serif text-3xl text-paper">Rules &amp; Policy</h3>
-        <button type="button" onclick="closePolicyModal()" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer">✕</button>
+  <div id="policyOverlay" class="overlay fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closePolicyModal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="policyTitle" class="font-serif text-2xl sm:text-3xl text-paper">Rules &amp; Policy</h3>
+        <button type="button" onclick="closePolicyModal()" class="rounded-full border hairline w-8 h-8 text-paper hover:border-gold cursor-pointer">✕</button>
       </div>
-      <div id="policyBody" class="space-y-3 text-sm text-muted leading-relaxed"></div>
+      <div id="policyBody" class="space-y-2.5 text-sm text-muted"></div>
     </div>
   </div>
 
   <script>
-    // Intro video splash (video.mp4)
     (function initIntroVideo() {
       const splash = document.getElementById('introSplash');
       const video = document.getElementById('introVideo');
@@ -700,7 +678,7 @@
         window.setTimeout(() => {
           video.pause();
           splash.remove();
-        }, instant ? 250 : 750);
+        }, instant ? 200 : 500);
       };
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -708,12 +686,18 @@
         return;
       }
 
-      video.addEventListener('ended', () => dismissIntro(false), { once: true });
-      video.addEventListener('error', () => dismissIntro(true), { once: true });
+      const guardTimer = window.setTimeout(() => dismissIntro(true), 12000);
+      const finish = (instant) => {
+        window.clearTimeout(guardTimer);
+        dismissIntro(instant);
+      };
+
+      video.addEventListener('ended', () => finish(false), { once: true });
+      video.addEventListener('error', () => finish(true), { once: true });
 
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => dismissIntro(true));
+        playPromise.catch(() => finish(true));
       }
     })();
 
@@ -725,7 +709,7 @@
       if (!monumentEl) return;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const shiftY = (progress * 36 - 18).toFixed(2);
+      const shiftY = (progress * 26 - 13).toFixed(2);
       monumentEl.style.transform = `translate3d(-50%, ${shiftY}%, 0)`;
       ticking = false;
     }
@@ -745,13 +729,13 @@
       } catch (e) { el.textContent = 'DELHI NCR'; }
     }
     updateIstClock();
-    setInterval(updateIstClock, 15000);
+    setInterval(updateIstClock, 30000);
 
     function filterLineup(cat, btn) {
       document.querySelectorAll('.lineup-tab').forEach(b => {
-        b.className = 'lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer';
+        b.className = 'lineup-tab rounded-full glass-clear text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer';
       });
-      btn.className = 'lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2 cursor-pointer';
+      btn.className = 'lineup-tab active rounded-full bg-gold text-obsidian font-mono text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 cursor-pointer';
       document.querySelectorAll('#lineupList article').forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
       });
@@ -812,7 +796,7 @@
       wrap.replaceChildren();
       item.steps.forEach(s => {
         const div = document.createElement('div');
-        div.className = 'rounded-xl border hairline bg-obsidian/65 px-3.5 py-2.5 text-xs text-paper/90';
+        div.className = 'rounded-xl border hairline bg-obsidian px-3.5 py-2 text-xs text-paper/90';
         div.textContent = s;
         wrap.appendChild(div);
       });
@@ -856,10 +840,10 @@
       entries.forEach(([key, v]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full py-4 flex items-center justify-between text-left hover:text-gold cursor-pointer';
+        btn.className = 'w-full py-3.5 flex items-center justify-between text-left hover:text-gold cursor-pointer';
         btn.onclick = () => { closeIndexModal(); openPortal(key); };
         const t = document.createElement('span');
-        t.className = 'font-serif text-2xl';
+        t.className = 'font-serif text-xl';
         t.textContent = v.title;
         const p = document.createElement('span');
         p.className = 'font-mono text-xs text-muted';
@@ -876,7 +860,7 @@
       body.replaceChildren();
       data.items.forEach((line) => {
         const p = document.createElement('p');
-        p.className = 'rounded-xl border hairline bg-obsidian/70 px-4 py-3 text-paper/90';
+        p.className = 'rounded-xl border hairline bg-obsidian px-4 py-3 text-paper/90';
         p.textContent = line;
         body.appendChild(p);
       });
@@ -898,8 +882,8 @@
       const ok = count === 5;
       btn.disabled = !ok;
       btn.className = ok
-        ? 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-gold hover:bg-paper text-obsidian cursor-pointer'
-        : 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-4 bg-white/10 text-muted cursor-not-allowed';
+        ? 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-3.5 bg-gold hover:bg-paper text-obsidian cursor-pointer'
+        : 'w-full rounded-full font-mono font-semibold text-xs uppercase tracking-[0.2em] py-3.5 bg-white/10 text-muted cursor-not-allowed';
     }
 
     function handleRsvpSubmit(e) {
