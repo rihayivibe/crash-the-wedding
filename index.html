@@ -85,7 +85,7 @@
       width: min(88vw, 680px);
       height: 144%;
       background: url("ri.img1.png") center / cover no-repeat;
-      opacity: 0.36;
+      opacity: 0.42;
       transform: translate3d(-50%, 0%, 0);
       will-change: transform;
     }
@@ -94,52 +94,106 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(16, 15, 14, 0.2) 0%, rgba(16, 15, 14, 0.9) 84%),
-        linear-gradient(180deg, rgba(14, 13, 12, 0.65) 0%, rgba(14, 13, 12, 0.55) 50%, rgba(12, 12, 12, 0.86) 100%);
+        radial-gradient(ellipse at 18% 12%, rgba(226, 176, 103, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 82% 85%, rgba(226, 176, 103, 0.09) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 45%, rgba(16, 15, 14, 0.18) 0%, rgba(16, 15, 14, 0.86) 84%),
+        linear-gradient(180deg, rgba(14, 13, 12, 0.56) 0%, rgba(14, 13, 12, 0.46) 50%, rgba(12, 12, 12, 0.82) 100%);
     }
 
     .hairline { border-color: var(--line); }
 
-    /* Balanced glass (lightweight for smooth mobile & laptop scroll) */
+    /* ==================== ENHANCED GLASSY OVERLAY SYSTEM ==================== */
+    /* Tier 1: Clear Optical Glass (Topbar, Pills, Footer Bar, Video Skip) */
     .glass-clear {
-      background: rgba(20, 20, 22, 0.76);
-      backdrop-filter: blur(8px) saturate(135%);
-      -webkit-backdrop-filter: blur(8px) saturate(135%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.38);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(20, 20, 22, 0.56) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 14px 36px rgba(0, 0, 0, 0.44);
     }
 
+    /* Tier 2: Frosted Liquid Glass (Hero Stats, FAQ Items, Modals, Intro Frame) */
     .glass-panel {
       position: relative;
-      background: linear-gradient(155deg, rgba(30, 29, 28, 0.9) 0%, rgba(15, 15, 16, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(24, 23, 22, 0.68) 46%, rgba(12, 12, 14, 0.82) 100%);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(226, 176, 103, 0.14),
+        0 22px 54px rgba(0, 0, 0, 0.52);
       overflow: hidden;
     }
 
-    /* Full-poster cards: title + price ONLY below */
+    /* Top specular highlight line on glass panels */
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    /* Interactive cursor-tracked specular glass sheen */
+    .glass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(226, 176, 103, 0.22), rgba(255, 255, 255, 0.06) 28%, transparent 58%);
+      z-index: 3;
+    }
+    .glass-sheen:hover::after {
+      opacity: 1;
+    }
+
+    /* Glassy Poster Cards: full uncropped poster + frosted title/price bar */
     .poster-card {
-      border-radius: 20px;
-      border: 1px solid rgba(242, 237, 228, 0.16);
-      background: rgba(16, 15, 14, 0.9);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 17, 16, 0.68) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 16px 40px rgba(0, 0, 0, 0.46);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
     }
 
     .poster-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(226, 176, 103, 0.7);
+      transform: translateY(-4px);
+      border-color: rgba(226, 176, 103, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 24px 52px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(226, 176, 103, 0.14);
     }
 
     .poster-frame {
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #0B0B0B;
+      background: rgba(11, 11, 11, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      position: relative;
+      z-index: 1;
     }
 
     .poster-frame img {
@@ -147,14 +201,30 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .poster-card:hover .poster-frame img {
+      transform: scale(1.03);
+    }
+
+    .poster-meta {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(18, 17, 16, 0.56) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .notes-frame {
       position: relative;
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
-      border: 1px solid rgba(242, 237, 228, 0.18);
-      background: rgba(16, 15, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(16, 15, 14, 0.78) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 24px 60px rgba(0, 0, 0, 0.52);
     }
 
     .notes-frame::before {
@@ -162,19 +232,25 @@
       position: absolute;
       inset: 0;
       background: url('ri.img9.png') center / cover no-repeat;
-      opacity: 0.18;
+      opacity: 0.2;
       pointer-events: none;
     }
 
-    .overlay { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .overlay {
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 0.22s ease;
+    }
     .overlay.active { opacity: 1; pointer-events: auto; }
-    .overlay-panel { transform: translateY(10px) scale(0.99); transition: transform 0.22s ease; }
+    .overlay-panel { transform: translateY(10px) scale(0.99); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .overlay.active .overlay-panel { transform: translateY(0) scale(1); }
 
     .faq-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s ease;
+      transition: grid-template-rows 0.26s ease;
     }
     .faq-body > div { overflow: hidden; }
     .faq-item.open .faq-body { grid-template-rows: 1fr; }
@@ -187,7 +263,7 @@
       height: 18px;
       min-width: 18px;
       border: 1px solid rgba(242, 237, 228, 0.35);
-      background: transparent;
+      background: rgba(255, 255, 255, 0.06);
       cursor: pointer;
       display: grid;
       place-content: center;
@@ -209,8 +285,8 @@
   </style>
 </head>
 <body class="bg-obsidian text-paper selection:bg-gold selection:text-obsidian">
-  <!-- INTRO SPLASH: balanced frame on both mobile & laptop -->
-  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-500 ease-out">
+  <!-- INTRO SPLASH: balanced glassy frame on mobile & laptop -->
+  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian/88 backdrop-blur-xl flex items-center justify-center p-4 transition-opacity duration-500 ease-out">
     <div class="glass-panel rounded-3xl w-full max-w-[92vw] sm:max-w-[680px] lg:max-w-[820px] max-h-[76dvh] flex items-center justify-center p-2 sm:p-3">
       <video
         id="introVideo"
@@ -239,7 +315,7 @@
     <div class="page-bg-scrim"></div>
   </div>
 
-  <!-- 1. TOPBAR -->
+  <!-- 1. GLASSY TOPBAR -->
   <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6">
     <div class="glass-clear max-w-[1240px] mx-auto rounded-full px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
@@ -256,11 +332,11 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span class="hidden lg:inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        <span class="hidden lg:inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.06] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
           <span class="w-1.5 h-1.5 rounded-full bg-gold pulse-live"></span>
           <span id="istClock">DEL · --:-- IST</span>
         </span>
-        <button type="button" onclick="openIndexModal()" aria-label="Search experiences" title="Search experiences" class="rounded-full border hairline hover:border-gold/70 bg-white/[0.04] text-paper w-9 h-9 flex items-center justify-center transition-colors cursor-pointer">
+        <button type="button" onclick="openIndexModal()" aria-label="Search experiences" title="Search experiences" class="rounded-full border hairline hover:border-gold/70 bg-white/[0.06] text-paper w-9 h-9 flex items-center justify-center transition-colors cursor-pointer">
           <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
@@ -298,7 +374,7 @@
         </div>
 
         <div class="lg:col-span-4">
-          <div class="glass-panel rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm">
+          <div class="glass-panel glass-sheen rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm">
             <div class="flex justify-between items-baseline border-b hairline pb-2.5">
               <span class="text-muted font-mono text-[11px] uppercase">Group Size</span>
               <span class="font-serif text-lg text-gold">15–30 People</span>
@@ -332,33 +408,33 @@
       </div>
 
       <div id="lineupList" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <article data-cat="eves" onclick="openPortal('cinema-eve')" class="poster-card">
+        <article data-cat="eves" onclick="openPortal('cinema-eve')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img2.png" alt="Cinema Eve poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-lg sm:text-xl text-paper truncate">Cinema Eve</h3>
             <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹999</span>
           </div>
         </article>
 
-        <article data-cat="eves" onclick="openPortal('wlwdj')" class="poster-card">
+        <article data-cat="eves" onclick="openPortal('wlwdj')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img3.png" alt="WL&WDJ poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-lg sm:text-xl text-paper truncate">WL&amp;WDJ</h3>
             <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹899</span>
           </div>
         </article>
 
-        <article data-cat="explorin" onclick="openPortal('vrindavan')" class="poster-card">
+        <article data-cat="explorin" onclick="openPortal('vrindavan')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img4.png" alt="Vrindavan Daybreak poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-lg sm:text-xl text-paper truncate">Vrindavan Daybreak</h3>
             <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹2,599</span>
           </div>
         </article>
 
-        <article data-cat="rihunt" onclick="openPortal('code-hunt')" class="poster-card">
+        <article data-cat="rihunt" onclick="openPortal('code-hunt')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-4 py-3 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-lg sm:text-xl text-paper truncate">12-Hour Code Hunt</h3>
             <span class="font-mono text-[11px] font-semibold text-gold shrink-0">₹699</span>
           </div>
@@ -374,25 +450,25 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
-        <article onclick="openPortal('cinema-eve')" class="poster-card">
+        <article onclick="openPortal('cinema-eve')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img6.png" alt="Eves pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-xl sm:text-2xl text-paper">Eves</h3>
             <span class="font-mono text-xs font-semibold text-gold">₹899 – ₹999</span>
           </div>
         </article>
 
-        <article onclick="openPortal('vrindavan')" class="poster-card border-gold/60">
+        <article onclick="openPortal('vrindavan')" class="poster-card glass-sheen border-gold/60">
           <div class="poster-frame"><img src="ri.img7.png" alt="Explorin Lyf pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-xl sm:text-2xl text-paper">Explorin Lyf</h3>
             <span class="font-mono text-xs font-semibold text-gold">₹2,599</span>
           </div>
         </article>
 
-        <article onclick="openPortal('code-hunt')" class="poster-card">
+        <article onclick="openPortal('code-hunt')" class="poster-card glass-sheen">
           <div class="poster-frame"><img src="ri.img8.png" alt="Rihunt pass poster" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-          <div class="px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
+          <div class="poster-meta px-5 py-3.5 flex items-center justify-between gap-2 border-t hairline">
             <h3 class="font-serif text-xl sm:text-2xl text-paper">Rihunt</h3>
             <span class="font-mono text-xs font-semibold text-gold">₹699</span>
           </div>
@@ -402,7 +478,7 @@
 
     <!-- 5. 03 / NOTES: 6 CONSECUTIVE Q&As (ri.img9.png backdrop) -->
     <section id="faq" class="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="notes-frame p-5 sm:p-9">
+      <div class="notes-frame glass-sheen p-5 sm:p-9">
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-24">
             <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold block mb-2">03 / Notes</span>
@@ -488,18 +564,18 @@
   </main>
 
   <!-- 6. FOOTER (ri.img10.png background, Rules & Policy, Connect, Delhi pin, Contact mailto draft) -->
-  <footer class="relative z-10 border-t hairline py-12 px-4 sm:px-6 bg-obsidian/85 overflow-hidden">
-    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
-    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/65 pointer-events-none"></div>
+  <footer class="relative z-10 border-t hairline py-12 px-4 sm:px-6 bg-obsidian/70 overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-35 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/55 pointer-events-none"></div>
 
-    <div class="relative z-10 glass-clear rounded-3xl max-w-[1240px] mx-auto px-6 sm:px-8 py-8 sm:py-10">
+    <div class="relative z-10 glass-clear glass-sheen rounded-3xl max-w-[1240px] mx-auto px-6 sm:px-8 py-8 sm:py-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b hairline">
         <div class="md:col-span-5 space-y-3">
           <div class="font-serif italic text-3xl sm:text-4xl text-gold leading-none">रि</div>
           <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
             The R Collective · Born as human? Let’s behave like one...
           </p>
-          <div class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.05] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper">
+          <div class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.06] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper">
             <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z" />
               <circle cx="12" cy="9.5" r="2.5" />
@@ -540,19 +616,19 @@
   </footer>
 
   <!-- SEARCH MODAL -->
-  <div id="indexOverlay" class="overlay fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexModal()">
+  <div id="indexOverlay" class="overlay fixed inset-0 z-50 bg-black/72 flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexModal()">
     <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-serif text-2xl text-paper">Search</h3>
         <button type="button" onclick="closeIndexModal()" class="rounded-full border hairline w-8 h-8 text-paper hover:border-gold cursor-pointer">✕</button>
       </div>
-      <input id="indexSearchInput" type="text" oninput="filterIndexList()" placeholder="Cinema, WL&WDJ, Vrindavan, Code Hunt..." class="w-full rounded-xl border hairline bg-obsidian px-4 py-2.5 text-sm text-paper mb-3 focus:outline-none focus:border-gold" />
+      <input id="indexSearchInput" type="text" oninput="filterIndexList()" placeholder="Cinema, WL&WDJ, Vrindavan, Code Hunt..." class="w-full rounded-xl border hairline bg-white/[0.06] px-4 py-2.5 text-sm text-paper placeholder:text-muted/60 mb-3 focus:outline-none focus:border-gold" />
       <div id="indexList" class="divide-y hairline"></div>
     </div>
   </div>
 
   <!-- UNIFIED PORTAL MODAL -->
-  <div id="portalOverlay" class="overlay fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closePortal()">
+  <div id="portalOverlay" class="overlay fixed inset-0 z-50 bg-black/76 flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closePortal()">
     <div class="overlay-panel glass-panel rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-7">
       <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b hairline">
         <div>
@@ -568,15 +644,15 @@
             <img id="portalPoster" src="" alt="" class="w-full h-full object-contain" />
           </div>
           <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+            <div class="rounded-xl border hairline bg-white/[0.05] p-2.5">
               <div class="font-mono text-[9px] uppercase text-muted mb-0.5">Format</div>
               <div id="portalFormat" class="text-xs font-semibold text-paper"></div>
             </div>
-            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+            <div class="rounded-xl border hairline bg-white/[0.05] p-2.5">
               <div class="font-mono text-[9px] uppercase text-muted mb-0.5">People</div>
               <div id="portalPeople" class="text-xs font-semibold text-gold"></div>
             </div>
-            <div class="rounded-xl border hairline bg-obsidian p-2.5">
+            <div class="rounded-xl border hairline bg-white/[0.05] p-2.5">
               <div class="font-mono text-[9px] uppercase text-muted mb-0.5">Price</div>
               <div id="portalPrice" class="text-xs font-semibold text-paper"></div>
             </div>
@@ -584,7 +660,7 @@
           <div id="portalSteps" class="space-y-1.5"></div>
         </div>
 
-        <div class="lg:col-span-6 rounded-2xl border hairline bg-obsidian/90 p-5">
+        <div class="lg:col-span-6 rounded-2xl border hairline bg-white/[0.05] backdrop-blur-md p-5">
           <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-3.5">
             <div>
               <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">
@@ -598,7 +674,7 @@
 
             <div>
               <label for="rsvpExperience" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Experience</label>
-              <select id="rsvpExperience" onchange="syncPortalFromSelect()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold">
+              <select id="rsvpExperience" onchange="syncPortalFromSelect()" class="w-full rounded-xl border hairline bg-obsidian/85 px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold">
                 <option value="Cinema Eve — ₹999" data-key="cinema-eve">Cinema Eve — ₹999</option>
                 <option value="WL&WDJ — ₹899" data-key="wlwdj">WL&WDJ — ₹899</option>
                 <option value="Vrindavan Daybreak — ₹2,599" data-key="vrindavan">Vrindavan Daybreak — ₹2,599</option>
@@ -609,20 +685,20 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2">
                 <label for="rsvpName" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Name *</label>
-                <input id="rsvpName" type="text" maxlength="80" required placeholder="Your name" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
+                <input id="rsvpName" type="text" maxlength="80" required placeholder="Your name" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/85 px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
               </div>
               <div>
                 <label for="rsvpAge" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Age *</label>
-                <input id="rsvpAge" type="number" min="16" max="99" required placeholder="22" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
+                <input id="rsvpAge" type="number" min="16" max="99" required placeholder="22" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/85 px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
               </div>
             </div>
 
             <div>
               <label for="rsvpPhone" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-1">Phone *</label>
-              <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-charcoal px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
+              <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-xl border hairline bg-obsidian/85 px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-gold" />
             </div>
 
-            <div class="rounded-xl border hairline bg-charcoal/80 p-3.5 space-y-2.5">
+            <div class="rounded-xl border hairline bg-obsidian/70 p-3.5 space-y-2.5">
               <label class="flex items-center gap-3 cursor-pointer text-xs sm:text-sm">
                 <input id="followInsta" type="checkbox" onchange="validateRsvpForm()" class="gate-check" />
                 <span>Followed <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="text-gold underline">@vibe_rihayi ↗</a></span>
@@ -651,7 +727,7 @@
   </div>
 
   <!-- RULES & POLICY MODAL -->
-  <div id="policyOverlay" class="overlay fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closePolicyModal()">
+  <div id="policyOverlay" class="overlay fixed inset-0 z-50 bg-black/72 flex items-center justify-center p-4" onclick="if(event.target===this) closePolicyModal()">
     <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 id="policyTitle" class="font-serif text-2xl sm:text-3xl text-paper">Rules &amp; Policy</h3>
@@ -700,6 +776,16 @@
         playPromise.catch(() => finish(true));
       }
     })();
+
+    // Cursor-tracked glass specular sheen
+    document.querySelectorAll('.glass-sheen').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        if (window.matchMedia('(pointer: coarse)').matches) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      });
+    });
 
     let latestRsvpSummary = '';
     const monumentEl = document.getElementById('monumentParallax');
@@ -796,7 +882,7 @@
       wrap.replaceChildren();
       item.steps.forEach(s => {
         const div = document.createElement('div');
-        div.className = 'rounded-xl border hairline bg-obsidian px-3.5 py-2 text-xs text-paper/90';
+        div.className = 'rounded-xl border hairline bg-white/[0.05] px-3.5 py-2 text-xs text-paper/90';
         div.textContent = s;
         wrap.appendChild(div);
       });
@@ -860,7 +946,7 @@
       body.replaceChildren();
       data.items.forEach((line) => {
         const p = document.createElement('p');
-        p.className = 'rounded-xl border hairline bg-obsidian px-4 py-3 text-paper/90';
+        p.className = 'rounded-xl border hairline bg-white/[0.05] px-4 py-3 text-paper/90';
         p.textContent = line;
         body.appendChild(p);
       });
