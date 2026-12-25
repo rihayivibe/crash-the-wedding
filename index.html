@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; base-uri 'self'; form-action 'self';" />
   <title>रि (_rihayi_) — Offline Cultural Collective | Delhi NCR</title>
   <meta name="description" content="Born as human? Let's behave like one. Curated offline experiences across Delhi NCR." />
 
@@ -95,7 +95,7 @@
     .hairline { border-color: var(--line); }
 
     .glass-clear {
-      background: rgba(20, 20, 22, 0.62);
+      background: rgba(20, 20, 22, 0.64);
       backdrop-filter: blur(14px) saturate(155%);
       -webkit-backdrop-filter: blur(14px) saturate(155%);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -104,7 +104,7 @@
 
     .glass-panel {
       position: relative;
-      background: linear-gradient(155deg, rgba(30, 29, 28, 0.82) 0%, rgba(15, 15, 16, 0.9) 100%);
+      background: linear-gradient(155deg, rgba(30, 29, 28, 0.84) 0%, rgba(15, 15, 16, 0.92) 100%);
       backdrop-filter: blur(20px) saturate(155%);
       -webkit-backdrop-filter: blur(20px) saturate(155%);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -116,7 +116,7 @@
     .poster-card {
       border-radius: 24px;
       border: 1px solid rgba(242, 237, 228, 0.18);
-      background: rgba(16, 15, 14, 0.82);
+      background: rgba(16, 15, 14, 0.84);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       overflow: hidden;
@@ -151,7 +151,7 @@
       border-radius: 28px;
       overflow: hidden;
       border: 1px solid rgba(242, 237, 228, 0.2);
-      background: rgba(16, 15, 14, 0.82);
+      background: rgba(16, 15, 14, 0.84);
     }
 
     .notes-frame::before {
@@ -206,6 +206,28 @@
   </style>
 </head>
 <body class="bg-obsidian text-paper selection:bg-gold selection:text-obsidian">
+  <!-- INTRO SPLASH: video.mp4 -->
+  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian flex items-center justify-center transition-opacity duration-700 ease-out">
+    <video
+      id="introVideo"
+      src="video.mp4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+      class="w-full h-full object-cover"
+    ></video>
+
+    <button
+      type="button"
+      id="skipIntroBtn"
+      onclick="dismissIntro(true)"
+      class="fixed top-5 right-5 z-10 rounded-full glass-clear px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper hover:border-gold cursor-pointer"
+    >
+      Skip →
+    </button>
+  </div>
+
   <!-- Scroll-linked ri.img1.png Monument -->
   <div class="page-bg-wrap" aria-hidden="true">
     <div id="monumentParallax" class="page-bg-monument"></div>
@@ -461,16 +483,77 @@
     </section>
   </main>
 
-  <!-- 6. FOOTER (no ri.img10.png, no email) -->
-  <footer class="relative z-10 border-t hairline py-12 px-5 sm:px-8 bg-obsidian/80">
-    <div class="glass-clear rounded-[26px] max-w-[1380px] mx-auto px-7 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <div class="font-serif italic text-3xl text-gold mb-1">रि</div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">The R Collective · Delhi NCR · Born as human? Let’s behave like one...</p>
+  <!-- 6. FOOTER (ri.img10.png background, Rules & Policy, Connect, Delhi pin, Contact mailto draft) -->
+  <footer class="relative z-10 border-t hairline py-16 px-5 sm:px-8 bg-obsidian/80 overflow-hidden">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-cover bg-center opacity-35 pointer-events-none"
+      style="background-image: url('ri.img10.png');"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/60 pointer-events-none"
+    ></div>
+
+    <div class="relative z-10 glass-clear rounded-[32px] max-w-[1380px] mx-auto px-7 sm:px-10 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b hairline">
+        <div class="md:col-span-5 space-y-4">
+          <div class="font-serif italic text-4xl sm:text-5xl text-gold leading-none">रि</div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted leading-relaxed">
+            The R Collective · Born as human? Let’s behave like one...
+          </p>
+          <div class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.05] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-paper">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            <span>Delhi, India</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Connect</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li>
+              <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                Instagram (@vibe_rihayi) ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                WhatsApp Channel ↗
+              </a>
+            </li>
+            <li class="pt-1 flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <button type="button" onclick="openPolicyModal('rules')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">
+                Rules
+              </button>
+              <button type="button" onclick="openPolicyModal('policy')" class="text-paper hover:text-gold underline underline-offset-4 cursor-pointer">
+                Policy
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Contact</h3>
+          <p class="font-mono text-xs text-paper break-all">rihayivibe@gmail.com</p>
+          <p class="text-xs text-muted leading-relaxed">
+            Opens your mail app with a pre-filled subject and draft message.
+          </p>
+          <a
+            id="footerMailtoDraft"
+            href="mailto:rihayivibe@gmail.com?subject=Rihayi%20%28Delhi%20NCR%29%20%E2%80%94%20Inquiry%20%26%20Entry%20Request&body=Hi%20Rihayi%20Team%2C%0A%0AI%20would%20like%20to%20connect%20regarding%20an%20upcoming%20experience%20in%20Delhi%20NCR.%0A%0AName%3A%20%0AAge%3A%20%0APhone%3A%20%0APreferred%20Format%20%28Cinema%20Eve%20%2F%20WL%26WDJ%20%2F%20Vrindavan%20Daybreak%20%2F%2012-Hour%20Code%20Hunt%29%3A%20%0A%0AThank%20you."
+            class="inline-flex items-center justify-center rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[11px] uppercase tracking-[0.18em] px-5 py-3 transition-colors"
+          >
+            Draft Email ↗
+          </a>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-        <a href="https://www.instagram.com/vibe_rihayi/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram ↗</a>
-        <a href="https://whatsapp.com/channel/0029VbCvH7h8V0tqqE2bmJ3K" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">WhatsApp ↗</a>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+        <span>© 2026 रि · The R Collective</span>
+        <span>Verified Entry · Female Facilitator On-Site</span>
       </div>
     </div>
   </footer>
@@ -588,7 +671,52 @@
     </div>
   </div>
 
+  <!-- RULES & POLICY MODAL -->
+  <div id="policyOverlay" class="overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closePolicyModal()">
+    <div class="overlay-panel glass-panel rounded-3xl w-full max-w-xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="policyTitle" class="font-serif text-3xl text-paper">Rules &amp; Policy</h3>
+        <button type="button" onclick="closePolicyModal()" class="rounded-full border hairline w-9 h-9 text-paper hover:border-gold cursor-pointer">✕</button>
+      </div>
+      <div id="policyBody" class="space-y-3 text-sm text-muted leading-relaxed"></div>
+    </div>
+  </div>
+
   <script>
+    // Intro video splash (video.mp4)
+    (function initIntroVideo() {
+      const splash = document.getElementById('introSplash');
+      const video = document.getElementById('introVideo');
+      if (!splash || !video) return;
+
+      let dismissed = false;
+      document.body.style.overflow = 'hidden';
+
+      window.dismissIntro = function dismissIntro(instant) {
+        if (dismissed) return;
+        dismissed = true;
+        document.body.style.overflow = '';
+        splash.classList.add('opacity-0', 'pointer-events-none');
+        window.setTimeout(() => {
+          video.pause();
+          splash.remove();
+        }, instant ? 250 : 750);
+      };
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dismissIntro(true);
+        return;
+      }
+
+      video.addEventListener('ended', () => dismissIntro(false), { once: true });
+      video.addEventListener('error', () => dismissIntro(true), { once: true });
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => dismissIntro(true));
+      }
+    })();
+
     let latestRsvpSummary = '';
     const monumentEl = document.getElementById('monumentParallax');
     let ticking = false;
@@ -645,6 +773,26 @@
       'code-hunt': {
         title: '12-Hour Code Hunt', subdivision: 'Rihunt', format: 'City Hunt', people: '15–30', price: '₹699', poster: 'ri.img5.png',
         steps: ['Teams of 5 across Delhi NCR', 'Clue decoding & route tasks', 'Final lock & mystery box']
+      }
+    };
+
+    const POLICY_CONTENT = {
+      rules: {
+        title: 'House Rules',
+        items: [
+          'Identity verification is completed before entry is approved.',
+          'Every experience includes a female facilitator for safety and comfort.',
+          'Open to solo attendees, friends, and couples — zero tolerance for creeps or harassment.',
+          'Keep rooms respectful, present, and phone-light during activities.'
+        ]
+      },
+      policy: {
+        title: 'Venue & RSVP Policy',
+        items: [
+          'Exact Delhi NCR venue pins are shared on the WhatsApp Channel after you show interest.',
+          'Entry is confirmed only after you commit your presence and receive personal verification.',
+          'Group sizes are kept around 15–30 people so every format stays intimate.'
+        ]
       }
     };
 
@@ -721,6 +869,22 @@
       });
     }
 
+    function openPolicyModal(kind) {
+      const data = POLICY_CONTENT[kind] || POLICY_CONTENT.rules;
+      document.getElementById('policyTitle').textContent = data.title;
+      const body = document.getElementById('policyBody');
+      body.replaceChildren();
+      data.items.forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'rounded-xl border hairline bg-obsidian/70 px-4 py-3 text-paper/90';
+        p.textContent = line;
+        body.appendChild(p);
+      });
+      document.getElementById('policyOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePolicyModal() { document.getElementById('policyOverlay').classList.remove('active'); document.body.style.overflow = ''; }
+
     function validateRsvpForm() {
       const name = document.getElementById('rsvpName').value.trim();
       const age = Number(document.getElementById('rsvpAge').value);
@@ -758,7 +922,9 @@
       document.getElementById('rsvpSuccess').classList.add('hidden');
       validateRsvpForm();
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeIndexModal(); closePortal(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeIndexModal(); closePortal(); closePolicyModal(); }
+    });
   </script>
 </body>
 </html>
