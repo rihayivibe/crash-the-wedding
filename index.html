@@ -741,19 +741,11 @@
               <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Group Size</span>
               <span class="font-serif text-base sm:text-lg text-paper leading-none">15–30 People</span>
             </div>
-            <div class="flex justify-between items-baseline border-b hairline pb-2">
+            <div class="flex justify-between items-baseline">
               <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Safety</span>
               <span class="font-mono text-[9.5px] text-paper">ID + Female Facilitator</span>
             </div>
-            <div>
-              <div class="flex justify-between items-center font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted mb-0.5">
-                <span>Vrindavan Daybreak</span>
-                <span class="text-gold">Jan 02 · 06:00 AM</span>
-              </div>
-              <div id="countdownClock" class="font-mono text-[11px] text-paper tabular-nums tracking-wider">
-                Calculating departure...
-              </div>
-            </div>
+
           </div>
         </div>
       </div>
@@ -1633,20 +1625,7 @@
             clockEl.textContent = `DEL · ${t} IST`;
           } catch (e) { clockEl.textContent = 'DELHI NCR'; }
         }
-        const cdEl = document.getElementById('countdownClock');
-        if (cdEl) {
-          const target = new Date('2027-01-02T06:00:00+05:30').getTime();
-          const diff = target - Date.now();
-          if (diff <= 0) {
-            cdEl.textContent = 'Trip window live · Kashmere Gate';
-          } else {
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            const s = Math.floor((diff % 60000) / 1000);
-            cdEl.textContent = `${String(d).padStart(2, '0')}d : ${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
-          }
-        }
+
       }
       updateClocks();
       window.setInterval(updateClocks, 1000);
