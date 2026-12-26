@@ -1,5 +1,9 @@
+
+
+Export
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,6 +15,14 @@
   <meta property="og:title" content="रि (_rihayi_) — The R Collective | Delhi NCR" />
   <meta property="og:description" content="Curated offline gatherings in Delhi NCR. 15–30 people, verified entry, female facilitator on-site." />
   <meta property="og:type" content="website" />
+
+  <!-- Preload critical background & posters for faster first paint -->
+  <link rel="preload" as="image" href="ri.img1.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="ri.img2.png" />
+  <link rel="preload" as="image" href="ri.img3.png" />
+  <link rel="preload" as="image" href="ri.img4.png" />
+  <link rel="preload" as="image" href="ri.img5.png" />
+  <link rel="preconnect" href="https://pbwidedkwenglevrcozf.supabase.co" crossorigin />
 
   <!-- Editorial Font Pairing: Cormorant Garamond + DM Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +108,7 @@
       background-color: var(--bg-deep);
       color: var(--paper);
       font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -140,6 +152,20 @@
 
     .thin-scroll::-webkit-scrollbar { width: 4px; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(226, 176, 103, 0.28); border-radius: 9999px; }
+
+
+    /* Performance: defer off-screen layout/paint & isolate stacked sections */
+    #passes, #story, #vibe-check, #faq {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 520px;
+    }
+    .poster-card, .glass-panel {
+      contain: layout style;
+    }
+    .page-bg-monument {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
 
     /* =====================================================================
        03. GPU-ONLY SCROLL PROGRESS HAIRLINE
@@ -559,7 +585,7 @@
 
   <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 -->
   <div id="introSplash" role="dialog" aria-label="Intro video">
-    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="auto"></video>
+    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="metadata" poster="ri.img1.png"></video>
     <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-progress-track" aria-hidden="true">
       <div id="introProgressFill" class="intro-progress-fill"></div>
@@ -732,7 +758,7 @@
       <div id="lineupList" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 reveal">
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open Cinema Eve portal" onclick="openPortal('cinema-eve')" onkeydown="if(event.key==='Enter') openPortal('cinema-eve')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img2.png" alt="Cinema Eve poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img2.png" alt="Cinema Eve poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Cinema Eve</h3>
@@ -742,7 +768,7 @@
 
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open WL&WDJ portal" onclick="openPortal('wlwdj')" onkeydown="if(event.key==='Enter') openPortal('wlwdj')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img3.png" alt="WL&WDJ poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img3.png" alt="WL&WDJ poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">WL&amp;WDJ</h3>
@@ -752,7 +778,7 @@
 
         <article data-cat="explorin" tabindex="0" role="button" aria-label="Open Vrindavan Daybreak portal" onclick="openPortal('vrindavan')" onkeydown="if(event.key==='Enter') openPortal('vrindavan')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Vrindavan Daybreak</h3>
@@ -762,7 +788,7 @@
 
         <article data-cat="rihunt" tabindex="0" role="button" aria-label="Open The 12-Hour Code Hunt portal" onclick="openPortal('code-hunt')" onkeydown="if(event.key==='Enter') openPortal('code-hunt')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">12-Hour Code Hunt</h3>
@@ -1091,9 +1117,10 @@
               <span id="portalPrice" class="font-mono text-[10px] font-semibold text-paper tabular-nums"></span>
             </div>
             <h3 id="portalTitle" class="font-serif text-xl sm:text-2xl text-paper leading-tight truncate"></h3>
-            <div class="flex items-center gap-1.5 mt-0.5 font-mono text-[9px] text-muted">
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5 font-mono text-[9px] text-muted">
               <span id="portalFormat" class="rounded-full border hairline bg-white/[0.04] px-2 py-0.5"></span>
               <span id="portalPeople" class="rounded-full border hairline bg-white/[0.04] px-2 py-0.5 text-gold"></span>
+              <span id="portalEntryType" class="rounded-full border border-gold/35 bg-gold/[0.08] px-2 py-0.5 text-paper"></span>
             </div>
           </div>
         </div>
@@ -1116,6 +1143,20 @@
 
           <div id="portalDetailsPane" class="lg:col-span-6 space-y-2.5">
             <p id="portalTagline" class="text-[12px] sm:text-[13px] text-muted leading-snug"></p>
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Solo</div>
+                <div class="text-[10.5px] text-paper/85">Welcome</div>
+              </div>
+              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Couple</div>
+                <div class="text-[10.5px] text-paper/85">Welcome</div>
+              </div>
+              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Group of 3+</div>
+                <div class="text-[10.5px] text-paper/85">Welcome</div>
+              </div>
+            </div>
             <div id="portalSteps" class="space-y-1.5"></div>
             <button type="button" onclick="switchPortalTab('reserve')" class="lg:hidden w-full mt-2 rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] py-2.5 transition-colors cursor-pointer">
               Reserve Spot →
@@ -1240,6 +1281,7 @@
       const EXPERIENCES = {
         'cinema-eve': {
           id: 'cinema-eve',
+          entryType: 'Solo · Couple · Group of 3+',
           title: 'Cinema Eve',
           subdivision: 'Eves',
           format: 'Film Night',
@@ -1260,6 +1302,7 @@
         },
         'wlwdj': {
           id: 'wlwdj',
+          entryType: 'Solo · Couple · Group of 3+',
           title: 'WL&WDJ',
           subdivision: 'Eves',
           format: 'Confessions',
@@ -1278,6 +1321,7 @@
         },
         'vrindavan': {
           id: 'vrindavan',
+          entryType: 'Solo · Couple · Group of 3+',
           title: 'Vrindavan Daybreak',
           subdivision: 'Explorin Lyf',
           format: 'Jan 02 Trip',
@@ -1316,6 +1360,7 @@
         },
         'code-hunt': {
           id: 'code-hunt',
+          entryType: 'Solo · Couple · Group of 3+',
           title: '12-Hour Code Hunt',
           subdivision: 'Rihunt',
           format: 'City Hunt',
@@ -1650,6 +1695,8 @@
         document.getElementById('portalTitle').textContent = item.title;
         document.getElementById('portalFormat').textContent = item.format;
         document.getElementById('portalPeople').textContent = item.people;
+        const entryEl = document.getElementById('portalEntryType');
+        if (entryEl) entryEl.textContent = item.entryType || 'Solo · Couple · Group of 3+';
         document.getElementById('portalPrice').textContent = item.price;
         document.getElementById('portalTagline').textContent = item.tagline;
 
@@ -1948,18 +1995,5 @@
         window.validateRsvpForm();
       };
 
-      /* ---------- Global Keyboard Shortcuts ---------- */
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          window.closeIndexModal();
-          window.closePortal();
-          window.closePolicyModal();
-        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-          e.preventDefault();
-          window.openIndexModal();
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+
+      /* ---------- Smooth In-Page Anchor Navig
