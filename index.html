@@ -150,11 +150,7 @@
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(226, 176, 103, 0.28); border-radius: 9999px; }
 
 
-    /* Performance: defer off-screen layout/paint & isolate stacked sections */
-    #passes, #story, #vibe-check, #faq {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 520px;
-    }
+
     .poster-card, .glass-panel {
       contain: layout style;
     }
@@ -486,9 +482,9 @@
     .marquee-track:hover { animation-play-state: paused; }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -1987,4 +1983,8 @@
         }
 
         rsvpSubmitLock = true;
-        const submitBtn = docu
+        const submitBtn = document.getElementById('rsvpSubmitBtn');
+        const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textCon
