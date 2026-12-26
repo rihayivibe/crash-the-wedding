@@ -559,6 +559,29 @@
       bottom: max(0.65rem, env(safe-area-inset-bottom));
       z-index: 45;
     }
+  
+    /* Hard override for portal visibility & mobile pane switching */
+    #portalOverlay.active {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      z-index: 9999 !important;
+    }
+    .portal-tab-hidden {
+      display: none !important;
+    }
+    .portal-tier-card {
+      border-radius: 14px;
+      border: 1px solid rgba(242, 237, 228, 0.16);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(14, 13, 12, 0.88));
+      padding: 0.95rem;
+    }
+    .portal-tier-card.is-featured {
+      border-color: rgba(226, 176, 103, 0.62);
+      background: linear-gradient(165deg, rgba(226, 176, 103, 0.10), rgba(14, 13, 12, 0.92));
+    }
+
   </style>
 </head>
 <body class="bg-obsidian text-paper">
@@ -1089,12 +1112,12 @@
         <button type="button" onclick="closePortal()" aria-label="Close portal" class="rounded-full border hairline w-8 h-8 sm:w-9 sm:h-9 text-paper hover:border-gold shrink-0 cursor-pointer">✕</button>
       </div>
 
-      <div class="lg:hidden px-3.5 pt-2.5 pb-1 shrink-0">
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-full border hairline bg-white/[0.05]">
-          <button type="button" id="tabDetailsBtn" onclick="switchPortalTab('details')" class="rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-gold text-obsidian font-semibold transition-all cursor-pointer">
+      <div class="lg:hidden px-3.5 pt-2.5 pb-1.5 shrink-0">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-full border hairline bg-obsidian/80">
+          <button type="button" id="tabDetailsBtn" onclick="switchPortalTab('details')" class="rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] bg-gold text-obsidian font-semibold transition-all cursor-pointer">
             Details
           </button>
-          <button type="button" id="tabReserveBtn" onclick="switchPortalTab('reserve')" class="rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-paper transition-all cursor-pointer">
+          <button type="button" id="tabReserveBtn" onclick="switchPortalTab('reserve')" class="rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-paper transition-all cursor-pointer">
             Reserve →
           </button>
         </div>
@@ -1134,12 +1157,12 @@
               </button>
             </div>
             <div id="portalSteps" class="space-y-1.5"></div>
-            <button type="button" onclick="switchPortalTab('reserve')" class="lg:hidden w-full mt-2 rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] py-2.5 transition-colors cursor-pointer">
+            <button type="button" onclick="switchPortalTab('reserve')" class="lg:hidden w-full mt-3 rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[11px] uppercase tracking-[0.2em] py-3 transition-colors cursor-pointer shadow-lg">
               Reserve Spot →
             </button>
           </div>
 
-          <div id="portalReservePane" class="hidden lg:block lg:col-span-6 rounded-2xl border hairline bg-white/[0.04] p-3.5 sm:p-4">
+          <div id="portalReservePane" class="lg:col-span-6 rounded-2xl border hairline bg-white/[0.04] p-3.5 sm:p-4">
             <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-2.5">
               <div>
                 <div class="flex justify-between font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted mb-1">
@@ -1545,7 +1568,28 @@
         }
         rafId = window.requestAnimationFrame(draw);
         window.addEventListener('beforeunload', () => window.cancelAnimationFrame(rafId));
-      })();
+      
+      // Resilient delegation for poster cards & reserve buttons
+      document.addEventListener('click', function (e) {
+        const reserveBtn = e.target.closest('[data-reserve-portal]');
+        if (reserveBtn) {
+          e.preventDefault();
+          window.openPortal(reserveBtn.getAttribute('data-reserve-portal') || 'cinema-eve', 'reserve');
+        }
+      });
+
+    
+      window.__rihayiPortalResizeBound = true;
+      window.addEventListener('resize', function () {
+        const ov = document.getElementById('portalOverlay');
+        const rp = document.getElementById('portalReservePane');
+        if (ov && ov.classList.contains('active') && rp) {
+          const reserveHidden = rp.classList.contains('portal-tab-hidden');
+          window.switchPortalTab(reserveHidden ? 'details' : 'reserve');
+        }
+      }, { passive: true });
+
+    })();
 
       /* ---------- Scroll Reveal Observer ---------- */
       const io = new IntersectionObserver((entries) => {
@@ -1610,19 +1654,27 @@
         const reservePane = document.getElementById('portalReservePane');
         const btnDetails = document.getElementById('tabDetailsBtn');
         const btnReserve = document.getElementById('tabReserveBtn');
-        if (!detailsPane || !reservePane || !btnDetails || !btnReserve) return;
+        if (!detailsPane || !reservePane) return;
 
-        if (tab === 'reserve') {
-          detailsPane.classList.add('hidden', 'lg:block');
-          reservePane.classList.remove('hidden');
-          btnReserve.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-gold text-obsidian font-semibold transition-all cursor-pointer';
-          btnDetails.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-paper transition-all cursor-pointer';
-          if (!rsvpOpenedAt) rsvpOpenedAt = Date.now();
+        const isReserve = tab === 'reserve';
+        if (window.innerWidth < 1024) {
+          detailsPane.classList.toggle('portal-tab-hidden', isReserve);
+          reservePane.classList.toggle('portal-tab-hidden', !isReserve);
+          if (isReserve) {
+            reservePane.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         } else {
-          detailsPane.classList.remove('hidden');
-          reservePane.classList.add('hidden', 'lg:block');
-          btnDetails.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-gold text-obsidian font-semibold transition-all cursor-pointer';
-          btnReserve.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-paper transition-all cursor-pointer';
+          detailsPane.classList.remove('portal-tab-hidden');
+          reservePane.classList.remove('portal-tab-hidden');
+        }
+
+        if (btnReserve && btnDetails) {
+          btnReserve.className = isReserve
+            ? 'rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] bg-gold text-obsidian font-semibold transition-all cursor-pointer'
+            : 'rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-paper transition-all cursor-pointer';
+          btnDetails.className = !isReserve
+            ? 'rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] bg-gold text-obsidian font-semibold transition-all cursor-pointer'
+            : 'rounded-full py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-paper transition-all cursor-pointer';
         }
       };
 
@@ -1707,15 +1759,20 @@
       }
 
       window.openPortal = function (key, initialTab) {
-        populatePortal(key);
+        const targetKey = (window.EXPERIENCES && window.EXPERIENCES[key]) ? key : (typeof EXPERIENCES !== 'undefined' && EXPERIENCES[key] ? key : 'cinema-eve');
+        try { populatePortal(targetKey); } catch (e) { console.error('[Rihayi] populatePortal error:', e); }
         rsvpOpenedAt = Date.now();
-        document.getElementById('rsvpForm').classList.remove('hidden');
-        document.getElementById('rsvpSuccess').classList.add('hidden');
-        window.validateRsvpForm();
-        window.switchPortalTab(initialTab === 'reserve' ? 'reserve' : 'details');
+        const form = document.getElementById('rsvpForm');
+        const succ = document.getElementById('rsvpSuccess');
+        if (form) form.classList.remove('hidden');
+        if (succ) succ.classList.add('hidden');
+        try { if (typeof window.validateRsvpForm === 'function') window.validateRsvpForm(); } catch (e) {}
+        const tabToOpen = (window.innerWidth >= 1024) ? 'details' : (initialTab === 'reserve' ? 'reserve' : 'details');
+        window.switchPortalTab(tabToOpen);
         const ov = document.getElementById('portalOverlay');
         if (ov) {
           ov.classList.add('active');
+          ov.style.display = 'flex';
           ov.style.opacity = '1';
           ov.style.visibility = 'visible';
           ov.style.pointerEvents = 'auto';
@@ -1887,6 +1944,7 @@
 
         const payload = {
           experience: exp,
+          party_type: partyType,
           full_name: name,
           age,
           phone,
@@ -1960,4 +2018,36 @@
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
-      })
+      });
+
+      window.selectPartyBox = function (party) {
+        const sel = document.getElementById('rsvpPartyType');
+        if (sel) sel.value = party;
+        document.querySelectorAll('#portalPartyBoxes .party-box').forEach((btn) => {
+          const active = btn.dataset.party === party;
+          btn.className = active
+            ? 'party-box rounded-lg border border-gold/60 bg-gold/15 px-2.5 py-1.5 text-center cursor-pointer transition-colors'
+            : 'party-box rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center cursor-pointer transition-colors';
+        });
+      };
+
+      const partySelEl = document.getElementById('rsvpPartyType');
+      if (partySelEl) {
+        partySelEl.addEventListener('change', () => window.selectPartyBox(partySelEl.value));
+      }
+
+      /* ---------- Global Keyboard Shortcuts ---------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeIndexModal();
+          window.closePortal();
+          window.closePolicyModal();
+        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          window.openIndexModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
