@@ -608,6 +608,48 @@
     </div>
   </div>
 
+
+  <script>
+    (function () {
+      var splash = document.getElementById('introSplash');
+      var video = document.getElementById('introVideo');
+      if (!splash) return;
+      var dismissed = false;
+      function forceDismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        splash.style.pointerEvents = 'none';
+        splash.style.opacity = '0';
+        splash.style.transform = 'translate3d(0, -100%, 0)';
+        splash.classList.add('is-hidden');
+        try { if (video) video.pause(); } catch (e) {}
+        window.setTimeout(function () { splash.style.display = 'none'; }, 350);
+      }
+      if (!window.dismissIntro) {
+        window.dismissIntro = forceDismiss;
+      }
+      var skipBtn = document.getElementById('skipIntroBtn');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function (e) { e.stopPropagation(); forceDismiss(); });
+      }
+      var startY = 0;
+      splash.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length) startY = e.touches[0].clientY;
+      }, { passive: true });
+      splash.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        if (startY - e.touches[0].clientY > 12) forceDismiss();
+      }, { passive: true });
+      splash.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#soundIntroBtn')) return;
+        forceDismiss();
+      });
+      splash.addEventListener('wheel', forceDismiss, { passive: true });
+    })();
+  </script>
+
   <!-- SCROLL-LINKED ri.img1.png MONUMENT PARALLAX & ATMOSPHERE -->
   <div class="page-bg-wrap" aria-hidden="true">
     <div id="monumentParallax" class="page-bg-monument"></div>
@@ -1496,10 +1538,14 @@
       window.dismissIntro = function (instant) {
         if (!splash || introDismissed) return;
         introDismissed = true;
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
         splash.style.pointerEvents = 'none';
         splash.classList.add('is-hidden');
-        window.setTimeout(() => { if (video) video.pause(); }, instant ? 180 : 580);
+        window.setTimeout(() => {
+          if (video) video.pause();
+          splash.style.display = 'none';
+        }, instant ? 180 : 520);
       };
 
       window.replayIntro = function () {
@@ -1507,6 +1553,10 @@
         introDismissed = false;
         video.currentTime = 0;
         if (introProgress) introProgress.style.width = '0%';
+        splash.style.display = '';
+        splash.style.pointerEvents = '';
+        splash.style.opacity = '';
+        splash.style.transform = '';
         splash.classList.remove('is-hidden');
         const p = video.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1937,50 +1987,4 @@
         }
 
         rsvpSubmitLock = true;
-        const submitBtn = document.getElementById('rsvpSubmitBtn');
-        const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Saving...';
-        }
-
-        latestRsvpSummary = `Rihayi — ${exp} | ${name} (${age}) | ${phone} | IG & WA verified`;
-        document.getElementById('rsvpSummaryText').textContent = latestRsvpSummary;
-
-        const subj = encodeURIComponent(`Rihayi RSVP: ${exp} — ${name}`);
-        const body = encodeURIComponent(
-          `Hi Rihayi Team,\n\nI would like to join:\n• Experience: ${exp}\n• Name: ${name}\n• Age: ${age}\n• Phone: ${phone}\n• Followed @vibe_rihayi: Yes\n• Joined WhatsApp Channel: Yes\n\nBorn as human? Let's behave like one...`
-        );
-        document.getElementById('portalMailtoBtn').href = `mailto:rihayivibe@gmail.com?subject=${subj}&body=${body}`;
-
-        const payload = {
-          experience: exp,
-          full_name: name,
-          age,
-          phone,
-          followed_instagram: insta,
-          joined_whatsapp: wa,
-          source_page: window.location.pathname || '/'
-        };
-
-        let savedToDb = false;
-        try {
-          const response = await fetch(RSVP_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': SUPABASE_PUBLISHABLE_KEY,
-              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-              'Prefer': 'return=minimal'
-            },
-            body: JSON.stringify(payload)
-          });
-
-          if (response.ok) {
-            savedToDb = true;
-          } else {
-            const errText = await response.text().catch(() => '');
-            console.error('[Rihayi RSVP] Supabase insert failed:', response.status, errText);
-          }
-        } catch (err) {
-          console.error('[Rihayi RSVP] Network error:', err);
+        const submitBtn = docu
