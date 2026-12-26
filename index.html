@@ -606,9 +606,9 @@
     <div id="scrollProgressFill" class="scroll-progress-fill"></div>
   </div>
 
-  <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 (non-blocking instant first paint) -->
-  <div id="introSplash" class="is-hidden" role="dialog" aria-label="Intro video">
-    <video id="introVideo" src="video.mp4" muted playsinline preload="none"></video>
+  <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 (auto-plays on both laptop & phone) -->
+  <div id="introSplash" role="dialog" aria-label="Intro video">
+    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="auto"></video>
     <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-progress-track" aria-hidden="true">
       <div id="introProgressFill" class="intro-progress-fill"></div>
@@ -814,7 +814,7 @@
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Vrindavan Daybreak</h3>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-gold shrink-0 tabular-nums">₹2,599</span>
+            <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-gold shrink-0 tabular-nums">₹2,099–₹2,699</span>
           </div>
         </article>
 
@@ -856,7 +856,7 @@
           </div>
           <div class="poster-meta px-2 sm:px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-t hairline">
             <h3 class="font-serif text-[13px] sm:text-lg text-paper leading-tight truncate">Explorin Lyf</h3>
-            <span class="font-mono text-[9px] sm:text-[11px] font-semibold text-gold tabular-nums">₹2,599</span>
+            <span class="font-mono text-[9px] sm:text-[11px] font-semibold text-gold tabular-nums">₹2,099–₹2,699</span>
           </div>
         </article>
 
@@ -1197,7 +1197,8 @@
                 <select id="rsvpExperience" onchange="syncPortalFromSelect()" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold">
                   <option value="Cinema Eve — ₹999" data-key="cinema-eve">Cinema Eve — ₹999</option>
                   <option value="WL&WDJ — ₹899" data-key="wlwdj">WL&WDJ — ₹899</option>
-                  <option value="Vrindavan Daybreak — ₹2,599" data-key="vrindavan">Vrindavan Daybreak — ₹2,599</option>
+                  <option value="Vrindavan Daybreak (Essential) — ₹2,099" data-key="vrindavan">Vrindavan Daybreak (Essential: Breakfast, Snack &amp; Dinner) — ₹2,099</option>
+                  <option value="Vrindavan Daybreak (All-Inclusive) — ₹2,699" data-key="vrindavan">Vrindavan Daybreak (All-Inclusive + Vibe Capturer &amp; Boat Ride) — ₹2,699</option>
                   <option value="12-Hour Code Hunt — ₹699" data-key="code-hunt">12-Hour Code Hunt — ₹699</option>
                 </select>
               </div>
@@ -1329,15 +1330,15 @@
           subdivision: 'Explorin Lyf',
           format: 'Jan 02 Trip',
           people: '15–30',
-          price: '₹2,599',
+          price: '₹2,099 / ₹2,699',
           poster: 'ri.img4.png',
-          tagline: 'January 2 · 6:00 AM departure from Kashmere Gate, Delhi · 11:00 PM–12:00 AM return.',
+          tagline: 'January 2 · 6:00 AM departure from Kashmere Gate, Delhi · 11:00 PM–12:00 AM return. Choose your tier below:',
           steps: [
-            'Round-trip transport from Kashmere Gate, Delhi.',
-            'Breakfast, lunch, snacks & refreshments included.',
-            'Peaceful Yamuna boat ride experience.',
-            'Temple visits, sightseeing, streets & ghats.',
-            'Group activities, bonding games & evening prayers.'
+            '₹2,099 — Essential: Round-trip transport from Kashmere Gate + breakfast, snack & dinner.',
+            '₹2,699 — All-Inclusive: Just come and enjoy—breakfast, lunch, snacks & dinner included.',
+            '₹2,699 — Dedicated Vibe Capturer (camera guy): zero stress about pics, reels & memories.',
+            '₹2,699 — Yamuna boat ride, full exploration, temple visits & ghats included.',
+            '₹2,699 — Dedicated Vibe Keeper who actively engages the group all day.'
           ]
         },
         'code-hunt': {
@@ -1416,18 +1417,31 @@
       const splash = document.getElementById('introSplash');
       const video = document.getElementById('introVideo');
       const introProgress = document.getElementById('introProgressFill');
-      let introDismissed = true;
+      let introDismissed = false;
       let introGuard = null;
 
       function bindIntroVideo() {
         if (!splash || !video) return;
+        document.body.style.overflow = 'hidden';
+
         video.addEventListener('timeupdate', () => {
           if (video.duration && introProgress) {
             introProgress.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
           }
         });
-        video.addEventListener('ended', () => window.dismissIntro(false));
-        video.addEventListener('error', () => window.dismissIntro(true));
+        video.addEventListener('ended', () => window.dismissIntro(false), { once: true });
+        video.addEventListener('error', () => window.dismissIntro(true), { once: true });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.dismissIntro(true);
+          return;
+        }
+
+        introGuard = window.setTimeout(() => window.dismissIntro(true), 15000);
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => window.dismissIntro(true));
+        }
       }
 
       window.toggleIntroSound = function () {
