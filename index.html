@@ -264,10 +264,15 @@
       z-index: 100;
       background-color: #0B0A09;
       overflow: hidden;
-      transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s ease;
+      touch-action: none;
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.55s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo), visibility 0.55s ease;
+      will-change: transform, opacity;
     }
 
     #introSplash.is-hidden {
+      transform: translate3d(0, -100%, 0);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1429,16 +1434,14 @@
         }
       };
 
-      /* ---------- Intro Video Controller ---------- */
+      /* ---------- Intro Video Controller (No Timeout — Tap, Click, or Slide Up to Enter) ---------- */
       const splash = document.getElementById('introSplash');
       const video = document.getElementById('introVideo');
       const introProgress = document.getElementById('introProgressFill');
       let introDismissed = false;
-      let introGuard = null;
 
       function bindIntroVideo() {
         if (!splash || !video) return;
-        document.body.style.overflow = 'hidden';
 
         video.addEventListener('timeupdate', () => {
           if (video.duration && introProgress) {
@@ -1453,9 +1456,37 @@
           return;
         }
 
-        introGuard = window.setTimeout(() => window.dismissIntro(true), 15000);
         const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => window.dismissIntro(true));
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+
+        // Tap / click anywhere on the intro screen (except the Sound button) to reveal the site
+        splash.addEventListener('click', (e) => {
+          if (e.target.closest('#soundIntroBtn')) return;
+          window.dismissIntro(false);
+        });
+
+        // Slide upward on touch screens or scroll down with mouse wheel/trackpad to reveal the site
+        let touchStartY = 0;
+        splash.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        splash.addEventListener('touchmove', (e) => {
+          if (!e.touches || !e.touches.length) return;
+          const deltaY = touchStartY - e.touches[0].clientY;
+          if (deltaY > 18) {
+            window.dismissIntro(false);
+          }
+        }, { passive: true });
+
+        splash.addEventListener('touchend', (e) => {
+          if (e.target.closest('#soundIntroBtn')) return;
+          window.dismissIntro(false);
+        }, { passive: true });
+
+        splash.addEventListener('wheel', () => {
+          window.dismissIntro(false);
+        }, { passive: true });
       }
 
       window.toggleIntroSound = function () {
@@ -1468,7 +1499,6 @@
       window.dismissIntro = function (instant) {
         if (!splash || introDismissed) return;
         introDismissed = true;
-        window.clearTimeout(introGuard);
         document.body.style.overflow = '';
         splash.classList.add('is-hidden');
         window.setTimeout(() => { if (video) video.pause(); }, instant ? 180 : 580);
@@ -1480,10 +1510,8 @@
         video.currentTime = 0;
         if (introProgress) introProgress.style.width = '0%';
         splash.classList.remove('is-hidden');
-        document.body.style.overflow = 'hidden';
         const p = video.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
-        introGuard = window.setTimeout(() => window.dismissIntro(true), 14000);
       };
 
       bindIntroVideo();
@@ -1962,34 +1990,3 @@
           window.setTimeout(() => {
             rsvpSubmitLock = false;
             if (submitBtn) {
-              submitBtn.textContent = prevLabel;
-            }
-            window.validateRsvpForm();
-          }, 3000);
-        }
-
-        document.getElementById('rsvpForm').classList.add('hidden');
-        document.getElementById('rsvpSuccess').classList.remove('hidden');
-
-        if (typeof gtag === 'function') {
-          gtag('event', 'rsvp_submit', { event_category: 'engagement', event_label: exp });
-        }
-
-        showToast(savedToDb ? 'RSVP saved securely' : 'Saved locally — use email backup');
-      };
-
-      window.copyRsvpSummary = function () {
-        window.copyText(latestRsvpSummary, 'RSVP summary copied');
-      };
-
-      window.resetRsvpForm = function () {
-        latestRsvpSummary = '';
-        rsvpOpenedAt = Date.now();
-        document.getElementById('rsvpForm').reset();
-        document.getElementById('rsvpForm').classList.remove('hidden');
-        document.getElementById('rsvpSuccess').classList.add('hidden');
-        window.validateRsvpForm();
-      };
-
-
-      /* ---------- Smooth In-Page Anchor Navig
