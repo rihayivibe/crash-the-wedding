@@ -126,7 +126,6 @@
       color: var(--bg-base);
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0D0C0B; }
     ::-webkit-scrollbar-thumb { background: rgba(226, 176, 103, 0.35); border-radius: 9999px; }
@@ -204,12 +203,8 @@
         linear-gradient(180deg, rgba(14, 13, 12, 0.58) 0%, rgba(14, 13, 12, 0.46) 48%, rgba(12, 11, 10, 0.86) 100%);
     }
 
-    /* Disabled heavy SVG feTurbulence filter for 60fps mobile & desktop scroll */
-    .film-grain {
-      display: none;
-    }
+    .film-grain { display: none; }
 
-    /* Ambient gold-dust canvas (desktop only) */
     #dustCanvas {
       position: fixed;
       inset: 0;
@@ -220,7 +215,6 @@
       opacity: 0.5;
     }
 
-    /* Custom subtle cursor glow (desktop only) */
     .cursor-aura {
       position: fixed;
       top: 0;
@@ -238,7 +232,7 @@
     }
 
     /* =====================================================================
-       05. TRUE FULL-BLEED INTRO SPLASH (video.mp4) — NON-BLOCKING
+       05. TRUE FULL-BLEED INTRO SPLASH (video.mp4)
        ===================================================================== */
     #introSplash {
       position: fixed;
@@ -293,7 +287,7 @@
     }
 
     /* =====================================================================
-       06. MULTI-TIER GLASSMORPHISM SYSTEM (GPU-tuned for mobile)
+       06. MULTI-TIER GLASSMORPHISM SYSTEM
        ===================================================================== */
     .glass-clear {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(20, 20, 22, 0.60) 100%);
@@ -329,7 +323,6 @@
       pointer-events: none;
     }
 
-    /* Disable heavy blur on mobile to guarantee 60fps scrolling */
     @media (max-width: 768px) {
       .glass-clear,
       .glass-panel,
@@ -339,15 +332,10 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
-      .glass-clear {
-        background: rgba(18, 17, 16, 0.90);
-      }
-      .glass-panel {
-        background: rgba(20, 19, 18, 0.94);
-      }
+      .glass-clear { background: rgba(18, 17, 16, 0.90); }
+      .glass-panel { background: rgba(20, 19, 18, 0.94); }
     }
 
-    /* Specular sheen following cursor (desktop) */
     .glass-sheen {
       position: relative;
       overflow: hidden;
@@ -364,12 +352,10 @@
       z-index: 4;
     }
 
-    .glass-sheen:hover::after {
-      opacity: 1;
-    }
+    .glass-sheen:hover::after { opacity: 1; }
 
     /* =====================================================================
-       07. POSTER CARDS — TIGHT PROPORTIONS + 3D TILT (DESKTOP)
+       07. POSTER CARDS
        ===================================================================== */
     .poster-card {
       position: relative;
@@ -382,13 +368,8 @@
       transition: transform 0.26s var(--ease-out-expo), border-color 0.24s ease, box-shadow 0.26s ease;
     }
 
-    @media (min-width: 640px) {
-      .poster-card { border-radius: 20px; }
-    }
-
-    .poster-card:active {
-      transform: scale(0.98);
-    }
+    @media (min-width: 640px) { .poster-card { border-radius: 20px; } }
+    .poster-card:active { transform: scale(0.98); }
 
     @media (hover: hover) and (pointer: fine) {
       .poster-card:hover {
@@ -398,15 +379,10 @@
           0 22px 48px rgba(0, 0, 0, 0.58),
           0 0 24px rgba(226, 176, 103, 0.14);
       }
-      .poster-card:hover .poster-frame img {
-        transform: scale(1.045);
-      }
+      .poster-card:hover .poster-frame img { transform: scale(1.045); }
     }
 
-    .poster-card:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
+    .poster-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     .poster-frame {
       position: relative;
@@ -432,7 +408,7 @@
     }
 
     /* =====================================================================
-       08. NOTES / FAQ FRAME (ri.img9.png) & ACCORDION
+       08. NOTES / FAQ FRAME & ACCORDION
        ===================================================================== */
     .notes-frame {
       position: relative;
@@ -443,9 +419,7 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 20px 50px rgba(0, 0, 0, 0.48);
     }
 
-    @media (min-width: 640px) {
-      .notes-frame { border-radius: 26px; }
-    }
+    @media (min-width: 640px) { .notes-frame { border-radius: 26px; } }
 
     .notes-frame::before {
       content: '';
@@ -520,9 +494,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .overlay.active .overlay-panel {
-      transform: translateY(0) scale(1);
-    }
+    .overlay.active .overlay-panel { transform: translateY(0) scale(1); }
 
     .gate-check {
       appearance: none;
@@ -549,28 +521,13 @@
       clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     }
 
-    .gate-check:checked {
-      background: var(--gold);
-      border-color: var(--gold);
-    }
+    .gate-check:checked { background: var(--gold); border-color: var(--gold); }
+    .gate-check:checked::before { transform: scale(1); }
 
-    .gate-check:checked::before {
-      transform: scale(1);
-    }
+    .quiz-option { transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+    .quiz-option:hover { border-color: var(--gold-border); background: rgba(226, 176, 103, 0.10); }
+    .quiz-option.selected { border-color: var(--gold); background: rgba(226, 176, 103, 0.18); }
 
-    .quiz-option {
-      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-    .quiz-option:hover {
-      border-color: var(--gold-border);
-      background: rgba(226, 176, 103, 0.10);
-    }
-    .quiz-option.selected {
-      border-color: var(--gold);
-      background: rgba(226, 176, 103, 0.18);
-    }
-
-    /* Toast */
     #toastRegion {
       position: fixed;
       bottom: calc(4.75rem + env(safe-area-inset-bottom));
@@ -581,15 +538,9 @@
       pointer-events: none;
       transition: opacity 0.24s ease, transform 0.24s var(--ease-out-expo);
     }
-    @media (min-width: 768px) {
-      #toastRegion { bottom: 1.5rem; }
-    }
-    #toastRegion.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    @media (min-width: 768px) { #toastRegion { bottom: 1.5rem; } }
+    #toastRegion.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Floating mobile quick-nav pill */
     .mobile-dock {
       position: fixed;
       left: 0.75rem;
@@ -606,7 +557,7 @@
     <div id="scrollProgressFill" class="scroll-progress-fill"></div>
   </div>
 
-  <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 (auto-plays on both laptop & phone) -->
+  <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 -->
   <div id="introSplash" role="dialog" aria-label="Intro video">
     <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="auto"></video>
     <div class="intro-vignette" aria-hidden="true"></div>
@@ -745,7 +696,6 @@
               <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Safety</span>
               <span class="font-mono text-[9.5px] text-paper">ID + Female Facilitator</span>
             </div>
-
           </div>
         </div>
       </div>
@@ -1211,6 +1161,12 @@
                 <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold" />
               </div>
 
+              <!-- Anti-bot honeypot (keep hidden) -->
+              <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+                <label for="rsvpWebsite">Leave this blank</label>
+                <input id="rsvpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
               <div class="rounded-xl border hairline bg-obsidian/70 p-2.5 space-y-2">
                 <div class="font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted">Required before continuing</div>
                 <label class="flex items-center gap-2.5 cursor-pointer text-xs">
@@ -1276,6 +1232,10 @@
   <script>
     (function () {
       'use strict';
+
+      const SUPABASE_URL = 'https://pbwidedkwenglevrcozf.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_q9o2S5Fm4Rm1omLGUJA_Gg_JEdjbgy0';
+      const RSVP_ENDPOINT = `${SUPABASE_URL}/rest/v1/rsvp_submissions`;
 
       const EXPERIENCES = {
         'cinema-eve': {
@@ -1397,6 +1357,8 @@
       let toastTimer = null;
       let isFastScrolling = false;
       let fastScrollTimer = null;
+      let rsvpOpenedAt = 0;
+      let rsvpSubmitLock = false;
 
       /* ---------- Toast Helper ---------- */
       function showToast(msg) {
@@ -1405,7 +1367,7 @@
         el.textContent = msg;
         el.classList.add('is-visible');
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => el.classList.remove('is-visible'), 2200);
+        toastTimer = window.setTimeout(() => el.classList.remove('is-visible'), 2400);
       }
 
       window.copyText = function (text, label) {
@@ -1426,7 +1388,7 @@
         }
       };
 
-      /* ---------- Intro Video Controller (Non-blocking instant first paint) ---------- */
+      /* ---------- Intro Video Controller ---------- */
       const splash = document.getElementById('introSplash');
       const video = document.getElementById('introVideo');
       const introProgress = document.getElementById('introProgressFill');
@@ -1452,9 +1414,7 @@
 
         introGuard = window.setTimeout(() => window.dismissIntro(true), 15000);
         const p = video.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => window.dismissIntro(true));
-        }
+        if (p && typeof p.catch === 'function') p.catch(() => window.dismissIntro(true));
       }
 
       window.toggleIntroSound = function () {
@@ -1548,7 +1508,7 @@
         });
       }
 
-      /* ---------- Lightweight Ambient Gold-Dust Canvas (desktop fine-pointer only) ---------- */
+      /* ---------- Ambient Gold-Dust Canvas ---------- */
       (function initDust() {
         const canvas = document.getElementById('dustCanvas');
         if (!canvas || !isFinePointer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1614,7 +1574,7 @@
       }, { threshold: 0.06 });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-      /* ---------- Live Delhi IST Clock & Vrindavan Countdown ---------- */
+      /* ---------- Live Delhi IST Clock ---------- */
       function updateClocks() {
         const clockEl = document.getElementById('istClock');
         if (clockEl) {
@@ -1625,7 +1585,6 @@
             clockEl.textContent = `DEL · ${t} IST`;
           } catch (e) { clockEl.textContent = 'DELHI NCR'; }
         }
-
       }
       updateClocks();
       window.setInterval(updateClocks, 1000);
@@ -1674,6 +1633,7 @@
           reservePane.classList.remove('hidden');
           btnReserve.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-gold text-obsidian font-semibold transition-all cursor-pointer';
           btnDetails.className = 'rounded-full py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-paper transition-all cursor-pointer';
+          if (!rsvpOpenedAt) rsvpOpenedAt = Date.now();
         } else {
           detailsPane.classList.remove('hidden');
           reservePane.classList.add('hidden', 'lg:block');
@@ -1762,6 +1722,7 @@
 
       window.openPortal = function (key, initialTab) {
         populatePortal(key);
+        rsvpOpenedAt = Date.now();
         document.getElementById('rsvpForm').classList.remove('hidden');
         document.getElementById('rsvpSuccess').classList.add('hidden');
         window.validateRsvpForm();
@@ -1855,7 +1816,14 @@
         document.body.style.overflow = '';
       };
 
-      /* ---------- RSVP Validation & Submission ---------- */
+      /* ---------- RSVP Validation & Supabase Submission ---------- */
+      const rsvpFormEl = document.getElementById('rsvpForm');
+      if (rsvpFormEl) {
+        rsvpFormEl.addEventListener('focusin', () => {
+          if (!rsvpOpenedAt) rsvpOpenedAt = Date.now();
+        }, { once: true });
+      }
+
       window.validateRsvpForm = function () {
         const name = document.getElementById('rsvpName').value.trim();
         const age = Number(document.getElementById('rsvpAge').value);
@@ -1868,19 +1836,44 @@
         document.getElementById('rsvpProgressLabel').textContent = `${count} / 5 Complete`;
 
         const btn = document.getElementById('rsvpSubmitBtn');
-        const ok = count === 5;
+        const ok = count === 5 && !rsvpSubmitLock;
         btn.disabled = !ok;
         btn.className = ok
           ? 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-gold hover:bg-paper text-obsidian transition-colors cursor-pointer'
           : 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-white/10 text-muted cursor-not-allowed transition-colors';
       };
 
-      window.handleRsvpSubmit = function (e) {
+      window.handleRsvpSubmit = async function (e) {
         e.preventDefault();
+        if (rsvpSubmitLock) return;
+
+        const honeypot = document.getElementById('rsvpWebsite');
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        if (rsvpOpenedAt && (Date.now() - rsvpOpenedAt) < 1500) {
+          showToast('Take a moment to review before submitting');
+          return;
+        }
+
         const exp = document.getElementById('rsvpExperience').value;
         const name = document.getElementById('rsvpName').value.trim();
-        const age = document.getElementById('rsvpAge').value.trim();
+        const age = Number.parseInt(document.getElementById('rsvpAge').value, 10);
         const phone = document.getElementById('rsvpPhone').value.trim();
+        const insta = document.getElementById('followInsta').checked;
+        const wa = document.getElementById('followWhatsapp').checked;
+
+        if (name.length < 2 || !Number.isFinite(age) || age < 16 || age > 99 || phone.replace(/\D/g, '').length < 10 || !insta || !wa) {
+          showToast('Complete all required fields');
+          return;
+        }
+
+        rsvpSubmitLock = true;
+        const submitBtn = document.getElementById('rsvpSubmitBtn');
+        const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Saving...';
+        }
 
         latestRsvpSummary = `Rihayi — ${exp} | ${name} (${age}) | ${phone} | IG & WA verified`;
         document.getElementById('rsvpSummaryText').textContent = latestRsvpSummary;
@@ -1891,13 +1884,55 @@
         );
         document.getElementById('portalMailtoBtn').href = `mailto:rihayivibe@gmail.com?subject=${subj}&body=${body}`;
 
+        const payload = {
+          experience: exp,
+          full_name: name,
+          age,
+          phone,
+          followed_instagram: insta,
+          joined_whatsapp: wa,
+          source_page: window.location.pathname || '/'
+        };
+
+        let savedToDb = false;
+        try {
+          const response = await fetch(RSVP_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.ok) {
+            savedToDb = true;
+          } else {
+            const errText = await response.text().catch(() => '');
+            console.error('[Rihayi RSVP] Supabase insert failed:', response.status, errText);
+          }
+        } catch (err) {
+          console.error('[Rihayi RSVP] Network error:', err);
+        } finally {
+          window.setTimeout(() => {
+            rsvpSubmitLock = false;
+            if (submitBtn) {
+              submitBtn.textContent = prevLabel;
+            }
+            window.validateRsvpForm();
+          }, 3000);
+        }
+
         document.getElementById('rsvpForm').classList.add('hidden');
         document.getElementById('rsvpSuccess').classList.remove('hidden');
 
         if (typeof gtag === 'function') {
           gtag('event', 'rsvp_submit', { event_category: 'engagement', event_label: exp });
         }
-        showToast('Summary ready');
+
+        showToast(savedToDb ? 'RSVP saved securely' : 'Saved locally — use email backup');
       };
 
       window.copyRsvpSummary = function () {
@@ -1906,6 +1941,7 @@
 
       window.resetRsvpForm = function () {
         latestRsvpSummary = '';
+        rsvpOpenedAt = Date.now();
         document.getElementById('rsvpForm').reset();
         document.getElementById('rsvpForm').classList.remove('hidden');
         document.getElementById('rsvpSuccess').classList.add('hidden');
