@@ -1115,9 +1115,23 @@
                 <div class="text-[10.5px] text-paper/85">Welcome</div>
               </div>
               <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
-                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Group of 3+</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Gang 3+</div>
                 <div class="text-[10.5px] text-paper/85">Welcome</div>
               </div>
+            </div>
+            <div id="portalPartyBoxes" class="grid grid-cols-3 gap-1.5 pt-0.5" role="group" aria-label="Party Type">
+              <button type="button" data-party="Solo" onclick="selectPartyBox('Solo')" class="party-box rounded-lg border border-gold/60 bg-gold/15 px-2.5 py-1.5 text-center cursor-pointer transition-colors">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Solo</div>
+                <div class="text-[10.5px] text-paper/90">Welcome</div>
+              </button>
+              <button type="button" data-party="Couple" onclick="selectPartyBox('Couple')" class="party-box rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center cursor-pointer transition-colors">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Couple</div>
+                <div class="text-[10.5px] text-paper/85">Welcome</div>
+              </button>
+              <button type="button" data-party="Gang 3+" onclick="selectPartyBox('Gang 3+')" class="party-box rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center cursor-pointer transition-colors">
+                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Gang 3+</div>
+                <div class="text-[10.5px] text-paper/85">Welcome</div>
+              </button>
             </div>
             <div id="portalSteps" class="space-y-1.5"></div>
             <button type="button" onclick="switchPortalTab('reserve')" class="lg:hidden w-full mt-2 rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.18em] py-2.5 transition-colors cursor-pointer">
@@ -1169,7 +1183,7 @@
                   <select id="rsvpPartyType" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold">
                     <option value="Solo">Solo</option>
                     <option value="Couple">Couple</option>
-                    <option value="Group of 3+">Group of 3+</option>
+                    <option value="Gang 3+">Gang 3+</option>
                   </select>
                 </div>
               </div>
@@ -1253,7 +1267,7 @@
       const EXPERIENCES = {
         'cinema-eve': {
           id: 'cinema-eve',
-          entryType: 'Solo · Couple · Group of 3+',
+          entryType: 'Solo · Couple · Gang 3+',
           title: 'Cinema Eve',
           subdivision: 'Eves',
           format: 'Film Night',
@@ -1274,7 +1288,7 @@
         },
         'wlwdj': {
           id: 'wlwdj',
-          entryType: 'Solo · Couple · Group of 3+',
+          entryType: 'Solo · Couple · Gang 3+',
           title: 'WL&WDJ',
           subdivision: 'Eves',
           format: 'Confessions',
@@ -1293,7 +1307,7 @@
         },
         'vrindavan': {
           id: 'vrindavan',
-          entryType: 'Solo · Couple · Group of 3+',
+          entryType: 'Solo · Couple · Gang 3+',
           title: 'Vrindavan Daybreak',
           subdivision: 'Explorin Lyf',
           format: 'Jan 02 Trip',
@@ -1332,7 +1346,7 @@
         },
         'code-hunt': {
           id: 'code-hunt',
-          entryType: 'Solo · Couple · Group of 3+',
+          entryType: 'Solo · Couple · Gang 3+',
           title: '12-Hour Code Hunt',
           subdivision: 'Rihunt',
           format: 'City Hunt',
@@ -1621,7 +1635,7 @@
         document.getElementById('portalFormat').textContent = item.format;
         document.getElementById('portalPeople').textContent = item.people;
         const entryEl = document.getElementById('portalEntryType');
-        if (entryEl) entryEl.textContent = item.entryType || 'Solo · Couple · Group of 3+';
+        if (entryEl) entryEl.textContent = item.entryType || 'Solo · Couple · Gang 3+';
         document.getElementById('portalPrice').textContent = item.price;
         document.getElementById('portalTagline').textContent = item.tagline;
 
@@ -1946,20 +1960,4 @@
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
-      });
-
-      /* ---------- Global Keyboard Shortcuts ---------- */
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          window.closeIndexModal();
-          window.closePortal();
-          window.closePolicyModal();
-        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-          e.preventDefault();
-          window.openIndexModal();
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      })
