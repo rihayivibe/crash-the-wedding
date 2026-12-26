@@ -582,145 +582,7 @@
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scrollProgressFill" class="scroll-progress-fill"></div>
   </div>
-
-  <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 -->
-  <div id="introSplash" role="dialog" aria-label="Intro video" onclick="if(!event.target.closest('#soundIntroBtn')) dismissIntro(false)">
-    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="metadata" poster="ri.img1.png"></video>
-    <div class="intro-vignette" aria-hidden="true"></div>
-    <div class="intro-progress-track" aria-hidden="true">
-      <div id="introProgressFill" class="intro-progress-fill"></div>
-    </div>
-
-    <div class="fixed top-3.5 left-3.5 z-10 inline-flex items-center gap-2 rounded-full glass-clear px-3 py-1 pointer-events-none">
-      <span class="font-serif italic text-base text-gold leading-none">रि</span>
-      <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/85">Delhi NCR</span>
-    </div>
-
-    <div class="fixed top-3.5 right-3.5 z-10 flex items-center gap-1.5">
-      <button type="button" id="soundIntroBtn" onclick="toggleIntroSound()" class="rounded-full glass-clear px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper hover:border-gold transition-colors cursor-pointer">
-        Sound Off
-      </button>
-      <button type="button" id="skipIntroBtn" onclick="dismissIntro(true)" class="rounded-full bg-gold text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 hover:bg-paper transition-colors cursor-pointer">
-        Enter →
-      </button>
-    </div>
-  </div>
-<!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
-  <div class="film-grain" aria-hidden="true"></div>
-  <canvas id="dustCanvas" aria-hidden="true"></canvas>
-  <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
-
-  <!-- =====================================================================
-       01. COMPACT STICKY GLASSY TOPBAR
-       ===================================================================== -->
-  <header class="fixed top-2.5 sm:top-3 left-0 right-0 z-40 px-3 sm:px-6">
-    <div class="glass-clear max-w-[1160px] mx-auto rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2">
-      <a href="#top" class="flex items-center gap-2 shrink-0 group">
-        <span class="font-serif italic text-2xl sm:text-[26px] text-gold leading-none group-hover:scale-105 transition-transform">रि</span>
-        <span class="hidden sm:inline-block font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted border-l hairline pl-2.5">
-          The R Collective
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted" aria-label="Primary">
-        <a href="#lineup" class="hover:text-paper transition-colors">Lineup</a>
-        <a href="#passes" class="hover:text-paper transition-colors">Passes</a>
-        <a href="#vibe-check" class="hover:text-paper transition-colors">Vibe Check</a>
-        <a href="#faq" class="hover:text-paper transition-colors">Notes</a>
-      </nav>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span class="inline-flex items-center gap-1.5 rounded-full border hairline bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-muted tabular-nums">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold pulse-live"></span>
-          <span id="istClock">DEL · --:-- IST</span>
-        </span>
-        <button
-          type="button"
-          onclick="openIndexModal()"
-          aria-label="Search experiences"
-          title="Search experiences (/)"
-          class="rounded-full border hairline hover:border-gold/70 bg-white/[0.06] text-paper w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
-          </svg>
-        </button>
-        <button
-          type="button"
-          onclick="openPortal('cinema-eve', 'reserve')"
-          class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] px-3 sm:px-3.5 py-1.5 transition-colors cursor-pointer"
-        >
-          Invite
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="relative z-10 pt-16 sm:pt-22 md:pt-24">
-
-    <!-- =====================================================================
-         02. COMPACT, HIGH-IMPACT HERO SECTION
-         ===================================================================== -->
-    <section class="relative max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-8 sm:pb-14 border-b hairline overflow-hidden rounded-b-3xl">
-      <div aria-hidden="true" id="monumentParallax" class="pointer-events-none absolute inset-0 -top-12 -bottom-12 bg-cover bg-center opacity-45 will-change-transform" style="background-image: url('ri.img1.png');"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/35 to-obsidian/90"></div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end">
-        <div class="lg:col-span-8 reveal visible">
-          <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-gold mb-2.5 sm:mb-3 flex items-center gap-2">
-            <span>Issue 04 · Winter 2026</span>
-            <span class="w-6 h-px bg-gold/60"></span>
-            <span>Delhi NCR</span>
-          </div>
-
-          <h1 class="font-serif font-medium text-[clamp(2rem,6vw,4.35rem)] leading-[0.98] tracking-[-0.02em] text-paper mb-3 sm:mb-4">
-            Born as human?<br />
-            <span class="italic text-gold">Let’s behave like one.</span>
-          </h1>
-
-          <p class="text-[13px] sm:text-[15px] text-muted max-w-xl leading-relaxed mb-4 sm:mb-5">
-            An independent offline cultural collective in New Delhi. Curated film nights, honest confession rooms, sunrise departures from Kashmere Gate, and city-wide treasure hunts.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onclick="openPortal('cinema-eve', 'reserve')"
-              class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.16em] px-5 py-2.5 transition-colors cursor-pointer"
-            >
-              Reserve Place →
-            </button>
-            <a
-              href="#lineup"
-              class="rounded-full glass-clear hover:border-gold/60 text-paper font-mono text-[10px] uppercase tracking-[0.16em] px-4 py-2.5 transition-colors"
-            >
-              View Lineup
-            </a>
-            <a
-              href="#vibe-check"
-              class="rounded-full border hairline hover:border-gold/60 text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.16em] px-3.5 py-2.5 transition-colors"
-            >
-              Find My Vibe
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 reveal visible">
-          <div class="glass-panel glass-sheen rounded-2xl p-3.5 sm:p-4.5 space-y-2 sm:space-y-2.5 text-xs">
-            <div class="flex justify-between items-center border-b hairline pb-2">
-              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Coordinates</span>
-              <span class="font-mono text-[9.5px] text-gold tabular-nums">28.6139° N, 77.2090° E</span>
-            </div>
-            <div class="flex justify-between items-baseline border-b hairline pb-2">
-              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Group Size</span>
-              <span class="font-serif text-base sm:text-lg text-paper leading-none">15–30 People</span>
-            </div>
-            <div class="flex justify-between items-baseline">
-              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Safety</span>
-              <span class="font-mono text-[9.5px] text-paper">ID + Female Facilitator</span>
-            </div>
-          </div>
-        </div>
+  <!-- Intro splash removed to prevent freeze/lock; replayIntro() scrolls to top smoothly -->
       </div>
     </section>
 
@@ -1440,92 +1302,17 @@
         }
       };
 
-      /* ---------- Intro Video Controller (No Timeout — Tap, Click, or Slide Up to Enter) ---------- */
-      const splash = document.getElementById('introSplash');
-      const video = document.getElementById('introVideo');
-      const introProgress = document.getElementById('introProgressFill');
-      let introDismissed = false;
-
-      function bindIntroVideo() {
-        if (!splash || !video) return;
-
-        video.addEventListener('timeupdate', () => {
-          if (video.duration && introProgress) {
-            introProgress.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
-          }
-        });
-        video.addEventListener('ended', () => window.dismissIntro(true), { once: true });
-        video.addEventListener('error', () => window.dismissIntro(true), { once: true });
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          window.dismissIntro(true);
-          return;
-        }
-
-        const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-
-        // Tap / click / swipe upward / wheel anywhere on the intro screen (except Sound button) to reveal the site
-        const handleDismissGesture = (e) => {
-          if (e && e.target && e.target.closest && e.target.closest('#soundIntroBtn')) return;
-          window.dismissIntro(false);
-        };
-
-        splash.addEventListener('click', handleDismissGesture);
-        splash.addEventListener('pointerup', handleDismissGesture);
-
-        let touchStartY = 0;
-        splash.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-
-        splash.addEventListener('touchmove', (e) => {
-          if (!e.touches || !e.touches.length) return;
-          const deltaY = touchStartY - e.touches[0].clientY;
-          if (Math.abs(deltaY) > 10) {
-            window.dismissIntro(false);
-          }
-        }, { passive: true });
-
-        splash.addEventListener('touchend', handleDismissGesture, { passive: true });
-        splash.addEventListener('wheel', () => window.dismissIntro(false), { passive: true });
-      }
-
-      window.toggleIntroSound = function () {
-        if (!video) return;
-        video.muted = !video.muted;
-        const btn = document.getElementById('soundIntroBtn');
-        if (btn) btn.textContent = video.muted ? 'Sound Off' : 'Sound On';
-      };
-
-      window.dismissIntro = function (instant) {
-        if (!splash || introDismissed) return;
-        introDismissed = true;
+      /* ---------- Intro Controller (Unlocked — Never Blocks Site) ---------- */
+      window.toggleIntroSound = function () {};
+      window.dismissIntro = function () {
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
-        splash.style.pointerEvents = 'none';
-        splash.classList.add('is-hidden');
-        try { if (video) video.pause(); } catch (e) {}
-        window.setTimeout(() => {
-          splash.style.display = 'none';
-        }, instant ? 120 : 420);
       };
-
       window.replayIntro = function () {
-        if (!splash || !video) return;
-        introDismissed = false;
-        video.currentTime = 0;
-        if (introProgress) introProgress.style.width = '0%';
-        splash.style.display = '';
-        splash.style.pointerEvents = '';
-        splash.style.opacity = '';
-        splash.style.transform = '';
-        splash.classList.remove('is-hidden');
-        const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
-
-      bindIntroVideo();
 
       /* ---------- GPU-Only Scroll Progress + Monument Parallax ---------- */
       const monumentEl = document.getElementById('monumentParallax');
@@ -1968,3 +1755,117 @@
         const submitBtn = document.getElementById('rsvpSubmitBtn');
         const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
         if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Saving...';
+        }
+
+        const partyType = (document.getElementById('rsvpPartyType') && document.getElementById('rsvpPartyType').value) || 'Solo';
+        latestRsvpSummary = `Rihayi — ${exp} | ${partyType} | ${name} (${age}) | ${phone} | IG & WA verified`;
+        document.getElementById('rsvpSummaryText').textContent = latestRsvpSummary;
+
+        const subj = encodeURIComponent(`Rihayi RSVP: ${exp} — ${name}`);
+        const body = encodeURIComponent(
+          `Hi Rihayi Team,\n\nI would like to join:\n• Experience: ${exp}\n• Name: ${name}\n• Age: ${age}\n• Phone: ${phone}\n• Party Type: ${partyType}\n• Followed @vibe_rihayi: Yes\n• Joined WhatsApp Channel: Yes\n\nBorn as human? Let's behave like one...`
+        );
+        document.getElementById('portalMailtoBtn').href = `mailto:rihayivibe@gmail.com?subject=${subj}&body=${body}`;
+
+        const payload = {
+          experience: exp,
+          full_name: name,
+          age,
+          phone,
+          followed_instagram: insta,
+          joined_whatsapp: wa,
+          source_page: window.location.pathname || '/'
+        };
+
+        let savedToDb = false;
+        try {
+          const response = await fetch(RSVP_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.ok) {
+            savedToDb = true;
+          } else {
+            const errText = await response.text().catch(() => '');
+            console.error('[Rihayi RSVP] Supabase insert failed:', response.status, errText);
+          }
+        } catch (err) {
+          console.error('[Rihayi RSVP] Network error:', err);
+        } finally {
+          window.setTimeout(() => {
+            rsvpSubmitLock = false;
+            if (submitBtn) {
+              submitBtn.textContent = prevLabel;
+            }
+            window.validateRsvpForm();
+          }, 3000);
+        }
+
+        document.getElementById('rsvpForm').classList.add('hidden');
+        document.getElementById('rsvpSuccess').classList.remove('hidden');
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'rsvp_submit', { event_category: 'engagement', event_label: exp });
+        }
+
+        showToast(savedToDb ? 'RSVP saved securely' : 'Saved locally — use email backup');
+      };
+
+      window.copyRsvpSummary = function () {
+        window.copyText(latestRsvpSummary, 'RSVP summary copied');
+      };
+
+      window.resetRsvpForm = function () {
+        latestRsvpSummary = '';
+        rsvpOpenedAt = Date.now();
+        document.getElementById('rsvpForm').reset();
+        document.getElementById('rsvpForm').classList.remove('hidden');
+        document.getElementById('rsvpSuccess').classList.add('hidden');
+        window.validateRsvpForm();
+      };
+
+
+      /* ---------- Smooth In-Page Anchor Navigation ---------- */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const id = anchor.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      window.__rihayiPortalReady = true;
+      window.__rihayiFlushPending = function (pPortal, pIndex, pPolicy) {
+        if (pPortal) window.openPortal(pPortal[0], pPortal[1]);
+        if (pIndex) window.openIndexModal();
+        if (pPolicy) window.openPolicyModal(pPolicy);
+      };
+
+      /* ---------- Global Keyboard Shortcuts ---------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeIndexModal();
+          window.closePortal();
+          window.closePolicyModal();
+        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          window.openIndexModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
