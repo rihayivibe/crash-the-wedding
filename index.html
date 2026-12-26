@@ -499,15 +499,18 @@
        ===================================================================== */
     .overlay {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
+      z-index: 120;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      transition: opacity 0.22s ease;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
       overscroll-behavior: contain;
     }
 
     .overlay.active {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -643,6 +646,49 @@
         forceDismiss();
       });
       splash.addEventListener('wheel', forceDismiss, { passive: true });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      var pendingPortal = null;
+      var pendingIndex = false;
+      var pendingPolicy = null;
+
+      function ensureOverlayActive(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('active');
+        el.style.opacity = '1';
+        el.style.visibility = 'visible';
+        el.style.pointerEvents = 'auto';
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (!window.__rihayiPortalReady) {
+        window.openPortal = function (key, initialTab) {
+          pendingPortal = [key || 'cinema-eve', initialTab || 'details'];
+          ensureOverlayActive('portalOverlay');
+        };
+        window.openIndexModal = function () {
+          pendingIndex = true;
+          ensureOverlayActive('indexOverlay');
+        };
+        window.openPolicyModal = function (kind) {
+          pendingPolicy = kind || 'rules';
+          ensureOverlayActive('policyOverlay');
+        };
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        window.setTimeout(function () {
+          if (window.__rihayiFlushPending) {
+            window.__rihayiFlushPending(pendingPortal, pendingIndex, pendingPolicy);
+          }
+        }, 0);
+      });
     })();
   </script>
 
@@ -1850,7 +1896,12 @@
         document.getElementById('rsvpSuccess').classList.add('hidden');
         window.validateRsvpForm();
         window.switchPortalTab(initialTab === 'reserve' ? 'reserve' : 'details');
-        document.getElementById('portalOverlay').classList.add('active');
+        const ov = document.getElementById('portalOverlay');
+        ov.classList.add('active');
+        ov.style.opacity = '1';
+        ov.style.visibility = 'visible';
+        ov.style.pointerEvents = 'auto';
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
       };
 
@@ -1860,7 +1911,12 @@
       };
 
       window.closePortal = function () {
-        document.getElementById('portalOverlay').classList.remove('active');
+        const ov = document.getElementById('portalOverlay');
+        ov.classList.remove('active');
+        ov.style.opacity = '';
+        ov.style.visibility = '';
+        ov.style.pointerEvents = '';
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
       };
 
@@ -1939,38 +1995,4 @@
         document.body.style.overflow = '';
       };
 
-      /* ---------- RSVP Validation & Supabase Submission ---------- */
-      const rsvpFormEl = document.getElementById('rsvpForm');
-      if (rsvpFormEl) {
-        rsvpFormEl.addEventListener('focusin', () => {
-          if (!rsvpOpenedAt) rsvpOpenedAt = Date.now();
-        }, { once: true });
-      }
-
-      window.validateRsvpForm = function () {
-        const name = document.getElementById('rsvpName').value.trim();
-        const age = Number(document.getElementById('rsvpAge').value);
-        const phone = document.getElementById('rsvpPhone').value.replace(/\D/g, '');
-        const insta = document.getElementById('followInsta').checked;
-        const wa = document.getElementById('followWhatsapp').checked;
-        const count = [name.length >= 2, age >= 16 && age <= 99, phone.length >= 10, insta, wa].filter(Boolean).length;
-
-        document.getElementById('rsvpProgressBar').style.width = `${(count / 5) * 100}%`;
-        document.getElementById('rsvpProgressLabel').textContent = `${count} / 5 Complete`;
-
-        const btn = document.getElementById('rsvpSubmitBtn');
-        const ok = count === 5 && !rsvpSubmitLock;
-        btn.disabled = !ok;
-        btn.className = ok
-          ? 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-gold hover:bg-paper text-obsidian transition-colors cursor-pointer'
-          : 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-white/10 text-muted cursor-not-allowed transition-colors';
-      };
-
-      window.handleRsvpSubmit = async function (e) {
-        e.preventDefault();
-        if (rsvpSubmitLock) return;
-
-        const honeypot = document.getElementById('rsvpWebsite');
-        if (honeypot && honeypot.value.trim() !== '') return;
-
-        if (rsvpOpenedAt && (Date
+      /* ---------
