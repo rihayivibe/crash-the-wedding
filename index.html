@@ -150,7 +150,6 @@
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(226, 176, 103, 0.28); border-radius: 9999px; }
 
 
-
     .poster-card, .glass-panel {
       contain: layout style;
     }
@@ -606,93 +605,7 @@
       </button>
     </div>
   </div>
-
-
-  <script>
-    (function () {
-      var splash = document.getElementById('introSplash');
-      var video = document.getElementById('introVideo');
-      if (!splash) return;
-      var dismissed = false;
-      function forceDismiss() {
-        if (dismissed) return;
-        dismissed = true;
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        splash.style.pointerEvents = 'none';
-        splash.style.opacity = '0';
-        splash.style.transform = 'translate3d(0, -100%, 0)';
-        splash.classList.add('is-hidden');
-        try { if (video) video.pause(); } catch (e) {}
-        window.setTimeout(function () { splash.style.display = 'none'; }, 350);
-      }
-      if (!window.dismissIntro) {
-        window.dismissIntro = forceDismiss;
-      }
-      var skipBtn = document.getElementById('skipIntroBtn');
-      if (skipBtn) {
-        skipBtn.addEventListener('click', function (e) { e.stopPropagation(); forceDismiss(); });
-      }
-      var startY = 0;
-      splash.addEventListener('touchstart', function (e) {
-        if (e.touches && e.touches.length) startY = e.touches[0].clientY;
-      }, { passive: true });
-      splash.addEventListener('touchmove', function (e) {
-        if (!e.touches || !e.touches.length) return;
-        if (startY - e.touches[0].clientY > 12) forceDismiss();
-      }, { passive: true });
-      splash.addEventListener('click', function (e) {
-        if (e.target && e.target.closest && e.target.closest('#soundIntroBtn')) return;
-        forceDismiss();
-      });
-      splash.addEventListener('wheel', forceDismiss, { passive: true });
-    })();
-  </script>
-
-
-  <script>
-    (function () {
-      var pendingPortal = null;
-      var pendingIndex = false;
-      var pendingPolicy = null;
-
-      function ensureOverlayActive(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.classList.add('active');
-        el.style.opacity = '1';
-        el.style.visibility = 'visible';
-        el.style.pointerEvents = 'auto';
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-      }
-
-      if (!window.__rihayiPortalReady) {
-        window.openPortal = function (key, initialTab) {
-          pendingPortal = [key || 'cinema-eve', initialTab || 'details'];
-          ensureOverlayActive('portalOverlay');
-        };
-        window.openIndexModal = function () {
-          pendingIndex = true;
-          ensureOverlayActive('indexOverlay');
-        };
-        window.openPolicyModal = function (kind) {
-          pendingPolicy = kind || 'rules';
-          ensureOverlayActive('policyOverlay');
-        };
-      }
-
-      window.addEventListener('DOMContentLoaded', function () {
-        window.setTimeout(function () {
-          if (window.__rihayiFlushPending) {
-            window.__rihayiFlushPending(pendingPortal, pendingIndex, pendingPolicy);
-          }
-        }, 0);
-      });
-    })();
-  </script>
-
-  <!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
+<!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
   <div class="film-grain" aria-hidden="true"></div>
   <canvas id="dustCanvas" aria-hidden="true"></canvas>
   <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
@@ -1541,7 +1454,7 @@
             introProgress.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
           }
         });
-        video.addEventListener('ended', () => window.dismissIntro(false), { once: true });
+        video.addEventListener('ended', () => window.dismissIntro(true), { once: true });
         video.addEventListener('error', () => window.dismissIntro(true), { once: true });
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1592,10 +1505,10 @@
         document.body.style.overflow = '';
         splash.style.pointerEvents = 'none';
         splash.classList.add('is-hidden');
+        try { if (video) video.pause(); } catch (e) {}
         window.setTimeout(() => {
-          if (video) video.pause();
           splash.style.display = 'none';
-        }, instant ? 180 : 520);
+        }, instant ? 120 : 420);
       };
 
       window.replayIntro = function () {
@@ -1890,17 +1803,22 @@
       }
 
       window.openPortal = function (key, initialTab) {
-        populatePortal(key);
+        const targetKey = EXPERIENCES[key] ? key : 'cinema-eve';
+        populatePortal(targetKey);
         rsvpOpenedAt = Date.now();
-        document.getElementById('rsvpForm').classList.remove('hidden');
-        document.getElementById('rsvpSuccess').classList.add('hidden');
+        const form = document.getElementById('rsvpForm');
+        const succ = document.getElementById('rsvpSuccess');
+        if (form) form.classList.remove('hidden');
+        if (succ) succ.classList.add('hidden');
         window.validateRsvpForm();
         window.switchPortalTab(initialTab === 'reserve' ? 'reserve' : 'details');
         const ov = document.getElementById('portalOverlay');
-        ov.classList.add('active');
-        ov.style.opacity = '1';
-        ov.style.visibility = 'visible';
-        ov.style.pointerEvents = 'auto';
+        if (ov) {
+          ov.classList.add('active');
+          ov.style.opacity = '1';
+          ov.style.visibility = 'visible';
+          ov.style.pointerEvents = 'auto';
+        }
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
       };
@@ -1995,4 +1913,58 @@
         document.body.style.overflow = '';
       };
 
-      /* ---------
+      /* ---------- RSVP Validation & Supabase Submission ---------- */
+      const rsvpFormEl = document.getElementById('rsvpForm');
+      if (rsvpFormEl) {
+        rsvpFormEl.addEventListener('focusin', () => {
+          if (!rsvpOpenedAt) rsvpOpenedAt = Date.now();
+        }, { once: true });
+      }
+
+      window.validateRsvpForm = function () {
+        const name = document.getElementById('rsvpName').value.trim();
+        const age = Number(document.getElementById('rsvpAge').value);
+        const phone = document.getElementById('rsvpPhone').value.replace(/\D/g, '');
+        const insta = document.getElementById('followInsta').checked;
+        const wa = document.getElementById('followWhatsapp').checked;
+        const count = [name.length >= 2, age >= 16 && age <= 99, phone.length >= 10, insta, wa].filter(Boolean).length;
+
+        document.getElementById('rsvpProgressBar').style.width = `${(count / 5) * 100}%`;
+        document.getElementById('rsvpProgressLabel').textContent = `${count} / 5 Complete`;
+
+        const btn = document.getElementById('rsvpSubmitBtn');
+        const ok = count === 5 && !rsvpSubmitLock;
+        btn.disabled = !ok;
+        btn.className = ok
+          ? 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-gold hover:bg-paper text-obsidian transition-colors cursor-pointer'
+          : 'w-full rounded-full font-mono font-semibold text-[11px] uppercase tracking-[0.18em] py-2.5 bg-white/10 text-muted cursor-not-allowed transition-colors';
+      };
+
+      window.handleRsvpSubmit = async function (e) {
+        e.preventDefault();
+        if (rsvpSubmitLock) return;
+
+        const honeypot = document.getElementById('rsvpWebsite');
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        if (rsvpOpenedAt && (Date.now() - rsvpOpenedAt) < 1500) {
+          showToast('Take a moment to review before submitting');
+          return;
+        }
+
+        const exp = document.getElementById('rsvpExperience').value;
+        const name = document.getElementById('rsvpName').value.trim();
+        const age = Number.parseInt(document.getElementById('rsvpAge').value, 10);
+        const phone = document.getElementById('rsvpPhone').value.trim();
+        const insta = document.getElementById('followInsta').checked;
+        const wa = document.getElementById('followWhatsapp').checked;
+
+        if (name.length < 2 || !Number.isFinite(age) || age < 16 || age > 99 || phone.replace(/\D/g, '').length < 10 || !insta || !wa) {
+          showToast('Complete all required fields');
+          return;
+        }
+
+        rsvpSubmitLock = true;
+        const submitBtn = document.getElementById('rsvpSubmitBtn');
+        const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
+        if (submitBtn) {
