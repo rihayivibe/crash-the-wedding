@@ -149,15 +149,6 @@
     .thin-scroll::-webkit-scrollbar { width: 4px; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(226, 176, 103, 0.28); border-radius: 9999px; }
 
-
-    .poster-card, .glass-panel {
-      contain: layout style;
-    }
-    .page-bg-monument {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
     /* =====================================================================
        03. GPU-ONLY SCROLL PROGRESS HAIRLINE
        ===================================================================== */
@@ -259,15 +250,10 @@
       z-index: 100;
       background-color: #0B0A09;
       overflow: hidden;
-      touch-action: none;
-      cursor: pointer;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.55s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo), visibility 0.55s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s ease;
     }
 
     #introSplash.is-hidden {
-      transform: translate3d(0, -100%, 0);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -281,7 +267,6 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      pointer-events: none;
     }
 
     .intro-vignette {
@@ -355,8 +340,8 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
-      .glass-clear { background: rgba(18, 17, 16, 0.72); }
-      .glass-panel { background: rgba(20, 19, 18, 0.86); }
+      .glass-clear { background: rgba(18, 17, 16, 0.90); }
+      .glass-panel { background: rgba(20, 19, 18, 0.94); }
     }
 
     .glass-sheen {
@@ -483,7 +468,7 @@
     .reveal {
       opacity: 1;
       transform: translateY(0);
-      transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -582,7 +567,125 @@
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scrollProgressFill" class="scroll-progress-fill"></div>
   </div>
-  <!-- Intro splash removed to prevent freeze/lock; replayIntro() scrolls to top smoothly -->
+
+  <!-- Intro splash removed so the site opens immediately with zero freeze -->
+
+  <!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+  <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       01. COMPACT STICKY GLASSY TOPBAR
+       ===================================================================== -->
+  <header class="fixed top-2.5 sm:top-3 left-0 right-0 z-40 px-3 sm:px-6">
+    <div class="glass-clear max-w-[1160px] mx-auto rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 shrink-0 group">
+        <span class="font-serif italic text-2xl sm:text-[26px] text-gold leading-none group-hover:scale-105 transition-transform">रि</span>
+        <span class="hidden sm:inline-block font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted border-l hairline pl-2.5">
+          The R Collective
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted" aria-label="Primary">
+        <a href="#lineup" class="hover:text-paper transition-colors">Lineup</a>
+        <a href="#passes" class="hover:text-paper transition-colors">Passes</a>
+        <a href="#vibe-check" class="hover:text-paper transition-colors">Vibe Check</a>
+        <a href="#faq" class="hover:text-paper transition-colors">Notes</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 rounded-full border hairline bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-muted tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold pulse-live"></span>
+          <span id="istClock">DEL · --:-- IST</span>
+        </span>
+        <button
+          type="button"
+          onclick="openIndexModal()"
+          aria-label="Search experiences"
+          title="Search experiences (/)"
+          class="rounded-full border hairline hover:border-gold/70 bg-white/[0.06] text-paper w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          onclick="openPortal('cinema-eve', 'reserve')"
+          class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] px-3 sm:px-3.5 py-1.5 transition-colors cursor-pointer"
+        >
+          Invite
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 pt-16 sm:pt-22 md:pt-24">
+
+    <!-- =====================================================================
+         02. COMPACT, HIGH-IMPACT HERO SECTION
+         ===================================================================== -->
+    <section class="relative max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-8 sm:pb-14 border-b hairline overflow-hidden rounded-b-3xl">
+      <div aria-hidden="true" id="monumentParallax" class="pointer-events-none absolute inset-0 -top-12 -bottom-12 bg-cover bg-center opacity-45 will-change-transform" style="background-image: url('ri.img1.png');"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/35 to-obsidian/90"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end">
+        <div class="lg:col-span-8 reveal visible">
+          <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-gold mb-2.5 sm:mb-3 flex items-center gap-2">
+            <span>Issue 04 · Winter 2026</span>
+            <span class="w-6 h-px bg-gold/60"></span>
+            <span>Delhi NCR</span>
+          </div>
+
+          <h1 class="font-serif font-medium text-[clamp(2rem,6vw,4.35rem)] leading-[0.98] tracking-[-0.02em] text-paper mb-3 sm:mb-4">
+            Born as human?<br />
+            <span class="italic text-gold">Let’s behave like one.</span>
+          </h1>
+
+          <p class="text-[13px] sm:text-[15px] text-muted max-w-xl leading-relaxed mb-4 sm:mb-5">
+            An independent offline cultural collective in New Delhi. Curated film nights, honest confession rooms, sunrise departures from Kashmere Gate, and city-wide treasure hunts.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="openPortal('cinema-eve', 'reserve')"
+              class="rounded-full bg-gold hover:bg-paper text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.16em] px-5 py-2.5 transition-colors cursor-pointer"
+            >
+              Reserve Place →
+            </button>
+            <a
+              href="#lineup"
+              class="rounded-full glass-clear hover:border-gold/60 text-paper font-mono text-[10px] uppercase tracking-[0.16em] px-4 py-2.5 transition-colors"
+            >
+              View Lineup
+            </a>
+            <a
+              href="#vibe-check"
+              class="rounded-full border hairline hover:border-gold/60 text-muted hover:text-paper font-mono text-[10px] uppercase tracking-[0.16em] px-3.5 py-2.5 transition-colors"
+            >
+              Find My Vibe
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 reveal visible">
+          <div class="glass-panel glass-sheen rounded-2xl p-3.5 sm:p-4.5 space-y-2 sm:space-y-2.5 text-xs">
+            <div class="flex justify-between items-center border-b hairline pb-2">
+              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Coordinates</span>
+              <span class="font-mono text-[9.5px] text-gold tabular-nums">28.6139° N, 77.2090° E</span>
+            </div>
+            <div class="flex justify-between items-baseline border-b hairline pb-2">
+              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Group Size</span>
+              <span class="font-serif text-base sm:text-lg text-paper leading-none">15–30 People</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-muted font-mono text-[9.5px] uppercase tracking-[0.14em]">Safety</span>
+              <span class="font-mono text-[9.5px] text-paper">ID + Female Facilitator</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1590,13 +1693,10 @@
       }
 
       window.openPortal = function (key, initialTab) {
-        const targetKey = EXPERIENCES[key] ? key : 'cinema-eve';
-        populatePortal(targetKey);
+        populatePortal(key);
         rsvpOpenedAt = Date.now();
-        const form = document.getElementById('rsvpForm');
-        const succ = document.getElementById('rsvpSuccess');
-        if (form) form.classList.remove('hidden');
-        if (succ) succ.classList.add('hidden');
+        document.getElementById('rsvpForm').classList.remove('hidden');
+        document.getElementById('rsvpSuccess').classList.add('hidden');
         window.validateRsvpForm();
         window.switchPortalTab(initialTab === 'reserve' ? 'reserve' : 'details');
         const ov = document.getElementById('portalOverlay');
@@ -1617,10 +1717,12 @@
 
       window.closePortal = function () {
         const ov = document.getElementById('portalOverlay');
-        ov.classList.remove('active');
-        ov.style.opacity = '';
-        ov.style.visibility = '';
-        ov.style.pointerEvents = '';
+        if (ov) {
+          ov.classList.remove('active');
+          ov.style.opacity = '';
+          ov.style.visibility = '';
+          ov.style.pointerEvents = '';
+        }
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
       };
@@ -1833,7 +1935,6 @@
         window.validateRsvpForm();
       };
 
-
       /* ---------- Smooth In-Page Anchor Navigation ---------- */
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (e) => {
@@ -1846,13 +1947,6 @@
           }
         });
       });
-
-      window.__rihayiPortalReady = true;
-      window.__rihayiFlushPending = function (pPortal, pIndex, pPolicy) {
-        if (pPortal) window.openPortal(pPortal[0], pPortal[1]);
-        if (pIndex) window.openIndexModal();
-        if (pPolicy) window.openPolicyModal(pPolicy);
-      };
 
       /* ---------- Global Keyboard Shortcuts ---------- */
       document.addEventListener('keydown', (e) => {
