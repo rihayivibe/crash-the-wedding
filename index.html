@@ -356,8 +356,8 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
-      .glass-clear { background: rgba(18, 17, 16, 0.90); }
-      .glass-panel { background: rgba(20, 19, 18, 0.94); }
+      .glass-clear { background: rgba(18, 17, 16, 0.72); }
+      .glass-panel { background: rgba(20, 19, 18, 0.86); }
     }
 
     .glass-sheen {
@@ -646,11 +646,7 @@
     })();
   </script>
 
-  <!-- SCROLL-LINKED ri.img1.png MONUMENT PARALLAX & ATMOSPHERE -->
-  <div class="page-bg-wrap" aria-hidden="true">
-    <div id="monumentParallax" class="page-bg-monument"></div>
-    <div class="page-bg-scrim"></div>
-  </div>
+  <!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
   <div class="film-grain" aria-hidden="true"></div>
   <canvas id="dustCanvas" aria-hidden="true"></canvas>
   <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
@@ -707,7 +703,9 @@
     <!-- =====================================================================
          02. COMPACT, HIGH-IMPACT HERO SECTION
          ===================================================================== -->
-    <section class="max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-8 sm:pb-14 border-b hairline">
+    <section class="relative max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-8 sm:pb-14 border-b hairline overflow-hidden rounded-b-3xl">
+      <div aria-hidden="true" id="monumentParallax" class="pointer-events-none absolute inset-0 -top-12 -bottom-12 bg-cover bg-center opacity-45 will-change-transform" style="background-image: url('ri.img1.png');"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/35 to-obsidian/90"></div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end">
         <div class="lg:col-span-8 reveal visible">
           <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-gold mb-2.5 sm:mb-3 flex items-center gap-2">
@@ -1044,10 +1042,10 @@
        08. COMPACT FOOTER (ri.img10.png backdrop)
        ===================================================================== -->
   <footer class="relative z-10 border-t hairline py-8 sm:py-10 px-3.5 sm:px-6 bg-obsidian/75 overflow-hidden">
-    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
-    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/60 pointer-events-none"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-85 pointer-events-none" style="background-image: url('ri.img10.png');"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-obsidian/25 to-obsidian/45 pointer-events-none"></div>
 
-    <div class="relative z-10 glass-clear glass-sheen rounded-2xl sm:rounded-3xl max-w-[1160px] mx-auto px-5 sm:px-7 py-6 sm:py-8">
+    <div class="relative z-10 rounded-2xl sm:rounded-3xl max-w-[1160px] mx-auto px-5 sm:px-7 py-6 sm:py-8 border border-white/25 bg-obsidian/35 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_16px_40px_rgba(0,0,0,0.35)]">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 border-b hairline">
         <div class="md:col-span-5 space-y-2.5">
           <div class="font-serif italic text-3xl text-gold leading-none">रि</div>
@@ -1237,9 +1235,19 @@
                 </div>
               </div>
 
-              <div>
-                <label for="rsvpPhone" class="block font-mono text-[9px] uppercase tracking-[0.14em] text-muted mb-0.5">Phone *</label>
-                <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="rsvpPhone" class="block font-mono text-[9px] uppercase tracking-[0.14em] text-muted mb-0.5">Phone *</label>
+                  <input id="rsvpPhone" type="tel" maxlength="20" required placeholder="+91 98765 43210" oninput="validateRsvpForm()" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label for="rsvpPartyType" class="block font-mono text-[9px] uppercase tracking-[0.14em] text-muted mb-0.5">Party Type</label>
+                  <select id="rsvpPartyType" class="w-full rounded-lg border hairline bg-obsidian/85 px-3 py-2 text-xs sm:text-sm text-paper focus:outline-none focus:border-gold">
+                    <option value="Solo">Solo</option>
+                    <option value="Couple">Couple</option>
+                    <option value="Group of 3+">Group of 3+</option>
+                  </select>
+                </div>
               </div>
 
               <!-- Anti-bot honeypot (keep hidden) -->
@@ -1965,26 +1973,4 @@
         const honeypot = document.getElementById('rsvpWebsite');
         if (honeypot && honeypot.value.trim() !== '') return;
 
-        if (rsvpOpenedAt && (Date.now() - rsvpOpenedAt) < 1500) {
-          showToast('Take a moment to review before submitting');
-          return;
-        }
-
-        const exp = document.getElementById('rsvpExperience').value;
-        const name = document.getElementById('rsvpName').value.trim();
-        const age = Number.parseInt(document.getElementById('rsvpAge').value, 10);
-        const phone = document.getElementById('rsvpPhone').value.trim();
-        const insta = document.getElementById('followInsta').checked;
-        const wa = document.getElementById('followWhatsapp').checked;
-
-        if (name.length < 2 || !Number.isFinite(age) || age < 16 || age > 99 || phone.replace(/\D/g, '').length < 10 || !insta || !wa) {
-          showToast('Complete all required fields');
-          return;
-        }
-
-        rsvpSubmitLock = true;
-        const submitBtn = document.getElementById('rsvpSubmitBtn');
-        const prevLabel = submitBtn ? submitBtn.textContent : 'Continue →';
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textCon
+        if (rsvpOpenedAt && (Date
