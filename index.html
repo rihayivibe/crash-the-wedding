@@ -591,7 +591,28 @@
     <div id="scrollProgressFill" class="scroll-progress-fill"></div>
   </div>
 
-  <!-- Intro splash removed so the site opens immediately with zero freeze -->
+  <!-- FULL-BLEED INTRO SPLASH: video.mp4 (auto-dismisses on end/error/click/tap/swipe) -->
+  <div id="introSplash" role="dialog" aria-label="Intro video" onclick="if(!event.target.closest('#soundIntroBtn')) dismissIntro(true)">
+    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="metadata" poster="ri.img1.png"></video>
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <div class="intro-progress-track" aria-hidden="true">
+      <div id="introProgressFill" class="intro-progress-fill"></div>
+    </div>
+
+    <div class="fixed top-3.5 left-3.5 z-10 inline-flex items-center gap-2 rounded-full glass-clear px-3 py-1 pointer-events-none">
+      <span class="font-serif italic text-base text-gold leading-none">रि</span>
+      <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/85">Delhi NCR</span>
+    </div>
+
+    <div class="fixed top-3.5 right-3.5 z-10 flex items-center gap-1.5">
+      <button type="button" id="soundIntroBtn" onclick="toggleIntroSound()" class="rounded-full glass-clear px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper hover:border-gold transition-colors cursor-pointer">
+        Sound Off
+      </button>
+      <button type="button" id="skipIntroBtn" onclick="dismissIntro(true)" class="rounded-full bg-gold text-obsidian font-mono font-semibold text-[10px] uppercase tracking-[0.14em] px-3.5 py-1.5 hover:bg-paper transition-colors cursor-pointer">
+        Enter →
+      </button>
+    </div>
+  </div>
 
   <!-- Hero-only ri.img1.png monument backdrop lives inside the first section -->
   <div class="film-grain" aria-hidden="true"></div>
@@ -1128,20 +1149,6 @@
 
           <div id="portalDetailsPane" class="lg:col-span-6 space-y-2.5">
             <p id="portalTagline" class="text-[12px] sm:text-[13px] text-muted leading-snug"></p>
-            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
-                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Solo</div>
-                <div class="text-[10.5px] text-paper/85">Welcome</div>
-              </div>
-              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
-                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Couple</div>
-                <div class="text-[10.5px] text-paper/85">Welcome</div>
-              </div>
-              <div class="rounded-lg border hairline bg-white/[0.04] px-2.5 py-1.5 text-center">
-                <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Gang 3+</div>
-                <div class="text-[10.5px] text-paper/85">Welcome</div>
-              </div>
-            </div>
             <div id="portalPartyBoxes" class="grid grid-cols-3 gap-1.5 pt-0.5" role="group" aria-label="Party Type">
               <button type="button" data-party="Solo" onclick="selectPartyBox('Solo')" class="party-box rounded-lg border border-gold/60 bg-gold/15 px-2.5 py-1.5 text-center cursor-pointer transition-colors">
                 <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-gold">Solo</div>
@@ -1442,17 +1449,65 @@
         }
       };
 
-      /* ---------- Intro Controller (Unlocked — Never Blocks Site) ---------- */
-      window.toggleIntroSound = function () {};
-      window.dismissIntro = function () {
+      /* ---------- Intro Video Controller (Never Freezes — Auto-Closes on End/Error/Tap/12s Guard) ---------- */
+      const splash = document.getElementById('introSplash');
+      const video = document.getElementById('introVideo');
+      const introProgress = document.getElementById('introProgressFill');
+      let introDismissed = false;
+      let introGuard = null;
+
+      window.toggleIntroSound = function () {
+        if (!video) return;
+        video.muted = !video.muted;
+        const btn = document.getElementById('soundIntroBtn');
+        if (btn) btn.textContent = video.muted ? 'Sound Off' : 'Sound On';
+      };
+
+      window.dismissIntro = function (instant) {
+        if (!splash || introDismissed) return;
+        introDismissed = true;
+        window.clearTimeout(introGuard);
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        splash.style.pointerEvents = 'none';
+        splash.classList.add('is-hidden');
+        try { if (video) video.pause(); } catch (e) {}
+        window.setTimeout(() => {
+          splash.style.display = 'none';
+        }, instant ? 120 : 400);
       };
+
       window.replayIntro = function () {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!splash || !video) return;
+        introDismissed = false;
+        window.clearTimeout(introGuard);
+        video.currentTime = 0;
+        if (introProgress) introProgress.style.width = '0%';
+        splash.style.display = '';
+        splash.style.pointerEvents = '';
+        splash.classList.remove('is-hidden');
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        introGuard = window.setTimeout(() => window.dismissIntro(true), 12000);
       };
+
+      if (splash && video) {
+        video.addEventListener('timeupdate', () => {
+          if (video.duration && introProgress) {
+            introProgress.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
+          }
+        });
+        video.addEventListener('ended', () => window.dismissIntro(true), { once: true });
+        video.addEventListener('error', () => window.dismissIntro(true), { once: true });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.dismissIntro(true);
+        } else {
+          introGuard = window.setTimeout(() => window.dismissIntro(true), 12000);
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      }
 
       /* ---------- GPU-Only Scroll Progress + Monument Parallax ---------- */
       const monumentEl = document.getElementById('monumentParallax');
