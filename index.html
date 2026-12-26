@@ -286,6 +286,7 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      pointer-events: none;
     }
 
     .intro-vignette {
@@ -585,7 +586,7 @@
   </div>
 
   <!-- TRUE FULL-BLEED INTRO SPLASH: video.mp4 -->
-  <div id="introSplash" role="dialog" aria-label="Intro video">
+  <div id="introSplash" role="dialog" aria-label="Intro video" onclick="if(!event.target.closest('#soundIntroBtn')) dismissIntro(false)">
     <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="metadata" poster="ri.img1.png"></video>
     <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-progress-track" aria-hidden="true">
@@ -1459,13 +1460,15 @@
         const p = video.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
 
-        // Tap / click anywhere on the intro screen (except the Sound button) to reveal the site
-        splash.addEventListener('click', (e) => {
-          if (e.target.closest('#soundIntroBtn')) return;
+        // Tap / click / swipe upward / wheel anywhere on the intro screen (except Sound button) to reveal the site
+        const handleDismissGesture = (e) => {
+          if (e && e.target && e.target.closest && e.target.closest('#soundIntroBtn')) return;
           window.dismissIntro(false);
-        });
+        };
 
-        // Slide upward on touch screens or scroll down with mouse wheel/trackpad to reveal the site
+        splash.addEventListener('click', handleDismissGesture);
+        splash.addEventListener('pointerup', handleDismissGesture);
+
         let touchStartY = 0;
         splash.addEventListener('touchstart', (e) => {
           if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
@@ -1474,19 +1477,13 @@
         splash.addEventListener('touchmove', (e) => {
           if (!e.touches || !e.touches.length) return;
           const deltaY = touchStartY - e.touches[0].clientY;
-          if (deltaY > 18) {
+          if (Math.abs(deltaY) > 10) {
             window.dismissIntro(false);
           }
         }, { passive: true });
 
-        splash.addEventListener('touchend', (e) => {
-          if (e.target.closest('#soundIntroBtn')) return;
-          window.dismissIntro(false);
-        }, { passive: true });
-
-        splash.addEventListener('wheel', () => {
-          window.dismissIntro(false);
-        }, { passive: true });
+        splash.addEventListener('touchend', handleDismissGesture, { passive: true });
+        splash.addEventListener('wheel', () => window.dismissIntro(false), { passive: true });
       }
 
       window.toggleIntroSound = function () {
@@ -1500,6 +1497,7 @@
         if (!splash || introDismissed) return;
         introDismissed = true;
         document.body.style.overflow = '';
+        splash.style.pointerEvents = 'none';
         splash.classList.add('is-hidden');
         window.setTimeout(() => { if (video) video.pause(); }, instant ? 180 : 580);
       };
@@ -1986,7 +1984,3 @@
           }
         } catch (err) {
           console.error('[Rihayi RSVP] Network error:', err);
-        } finally {
-          window.setTimeout(() => {
-            rsvpSubmitLock = false;
-            if (submitBtn) {
