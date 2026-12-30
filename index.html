@@ -15,6 +15,8 @@
   <!-- Preload critical background & posters for faster first paint -->
   <link rel="preload" as="image" href="ri.img1.png" fetchpriority="high" />
   <link rel="preconnect" href="https://pbwidedkwenglevrcozf.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
   <!-- Editorial Font Pairing: Cormorant Garamond + DM Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -593,7 +595,7 @@
 
   <!-- FULL-BLEED INTRO SPLASH: video.mp4 (auto-dismisses on end/error/click/tap/swipe) -->
   <div id="introSplash" role="dialog" aria-label="Intro video" onclick="if(!event.target.closest('#soundIntroBtn')) dismissIntro(true)">
-    <video id="introVideo" src="video.mp4" autoplay muted playsinline preload="metadata" poster="ri.img1.png"></video>
+    <video id="introVideo" src="video.mp4" autoplay muted playsinline webkit-playsinline preload="auto" poster="ri.img1.png"></video>
     <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-progress-track" aria-hidden="true">
       <div id="introProgressFill" class="intro-progress-fill"></div>
@@ -818,7 +820,7 @@
       <div class="grid grid-cols-3 gap-2 sm:gap-4 reveal">
         <article tabindex="0" role="button" aria-label="Open Eves pass portal" onclick="openPortal('cinema-eve')" onkeydown="if(event.key==='Enter') openPortal('cinema-eve')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img6.png" alt="Eves pass poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img6.png" alt="Eves pass poster" loading="lazy" fetchpriority="low" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2 sm:px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-t hairline">
             <h3 class="font-serif text-[13px] sm:text-lg text-paper leading-tight">Eves</h3>
@@ -828,7 +830,7 @@
 
         <article tabindex="0" role="button" aria-label="Open Explorin Lyf pass portal" onclick="openPortal('vrindavan')" onkeydown="if(event.key==='Enter') openPortal('vrindavan')" class="poster-card tilt-card glass-sheen border-gold/55">
           <div class="poster-frame">
-            <img src="ri.img7.png" alt="Explorin Lyf pass poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img7.png" alt="Explorin Lyf pass poster" loading="lazy" fetchpriority="low" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2 sm:px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-t hairline">
             <h3 class="font-serif text-[13px] sm:text-lg text-paper leading-tight truncate">Explorin Lyf</h3>
@@ -838,7 +840,7 @@
 
         <article tabindex="0" role="button" aria-label="Open Rihunt pass portal" onclick="openPortal('code-hunt')" onkeydown="if(event.key==='Enter') openPortal('code-hunt')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img8.png" alt="Rihunt pass poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img8.png" alt="Rihunt pass poster" loading="lazy" fetchpriority="low" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2 sm:px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-t hairline">
             <h3 class="font-serif text-[13px] sm:text-lg text-paper leading-tight">Rihunt</h3>
@@ -1494,20 +1496,28 @@
       };
 
       if (splash && video) {
+        const tryPlayIntro = () => {
+          if (introDismissed) return;
+          video.muted = true;
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+
         video.addEventListener('timeupdate', () => {
           if (video.duration && introProgress) {
             introProgress.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
           }
         });
+        video.addEventListener('loadedmetadata', tryPlayIntro, { once: true });
+        video.addEventListener('canplay', tryPlayIntro, { once: true });
         video.addEventListener('ended', () => window.dismissIntro(true), { once: true });
         video.addEventListener('error', () => window.dismissIntro(true), { once: true });
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           window.dismissIntro(true);
         } else {
-          introGuard = window.setTimeout(() => window.dismissIntro(true), 12000);
-          const p = video.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          introGuard = window.setTimeout(() => window.dismissIntro(true), 15000);
+          tryPlayIntro();
         }
       }
 
@@ -1601,7 +1611,7 @@
         }
 
         function draw() {
-          if (document.hidden || isFastScrolling) {
+          if (document.hidden || isFastScrolling || !introDismissed) {
             rafId = window.requestAnimationFrame(draw);
             return;
           }
@@ -2104,4 +2114,3 @@
   </script>
 </body>
 </html>
-
