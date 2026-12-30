@@ -14,10 +14,6 @@
 
   <!-- Preload critical background & posters for faster first paint -->
   <link rel="preload" as="image" href="ri.img1.png" fetchpriority="high" />
-  <link rel="preload" as="image" href="ri.img2.png" />
-  <link rel="preload" as="image" href="ri.img3.png" />
-  <link rel="preload" as="image" href="ri.img4.png" />
-  <link rel="preload" as="image" href="ri.img5.png" />
   <link rel="preconnect" href="https://pbwidedkwenglevrcozf.supabase.co" crossorigin />
 
   <!-- Editorial Font Pairing: Cormorant Garamond + DM Sans + IBM Plex Mono -->
@@ -191,11 +187,18 @@
       width: 100%;
       height: 100%;
       background-image: url("ri.img1.png");
-      background-position: center 75%;
-      background-size: cover;
+      background-position: center bottom;
+      background-size: contain;
       background-repeat: no-repeat;
-      opacity: 0.58;
+      opacity: 0.55;
       filter: contrast(1.08) saturate(0.95);
+    }
+
+    @media (max-width: 768px) {
+      .page-bg-monument {
+        background-size: cover;
+        background-position: center bottom;
+      }
     }
 
     .page-bg-scrim {
@@ -763,7 +766,7 @@
       <div id="lineupList" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 reveal">
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open Cinema Eve portal" onclick="openPortal('cinema-eve')" onkeydown="if(event.key==='Enter') openPortal('cinema-eve')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img2.png" alt="Cinema Eve poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img2.png" alt="Cinema Eve poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Cinema Eve</h3>
@@ -773,7 +776,7 @@
 
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open WL&WDJ portal" onclick="openPortal('wlwdj')" onkeydown="if(event.key==='Enter') openPortal('wlwdj')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img3.png" alt="WL&WDJ poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img3.png" alt="WL&WDJ poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">WL&amp;WDJ</h3>
@@ -783,7 +786,7 @@
 
         <article data-cat="explorin" tabindex="0" role="button" aria-label="Open Vrindavan Daybreak portal" onclick="openPortal('vrindavan')" onkeydown="if(event.key==='Enter') openPortal('vrindavan')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Vrindavan Daybreak</h3>
@@ -793,7 +796,7 @@
 
         <article data-cat="rihunt" tabindex="0" role="button" aria-label="Open The 12-Hour Code Hunt portal" onclick="openPortal('code-hunt')" onkeydown="if(event.key==='Enter') openPortal('code-hunt')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">12-Hour Code Hunt</h3>
@@ -1509,7 +1512,6 @@
       }
 
       /* ---------- GPU-Only Scroll Progress + Monument Parallax ---------- */
-      const monumentEl = document.getElementById('monumentParallax');
       const progressFill = document.getElementById('scrollProgressFill');
       let scrollTicking = false;
 
@@ -1517,10 +1519,7 @@
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
         if (progressFill) progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-        if (monumentEl) {
-          const shiftY = (progress * 22 - 11).toFixed(2);
-          monumentEl.style.transform = `translate3d(-50%, ${shiftY}%, 0)`;
-        }
+
         scrollTicking = false;
       }
 
@@ -2105,3 +2104,8 @@
   </script>
 </body>
 </html>
+
+
+
+
+
