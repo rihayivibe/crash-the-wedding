@@ -190,8 +190,8 @@
       background-position: center bottom;
       background-size: contain;
       background-repeat: no-repeat;
-      opacity: 0.55;
-      filter: contrast(1.08) saturate(0.95);
+      opacity: 0.65;
+      filter: contrast(1.08) saturate(0.96);
     }
 
     @media (max-width: 768px) {
@@ -675,7 +675,7 @@
     <!-- =====================================================================
          02. COMPACT, HIGH-IMPACT HERO SECTION
          ===================================================================== -->
-    <section class="relative max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-8 sm:pb-14 border-b hairline overflow-hidden rounded-b-3xl">
+    <section class="relative max-w-[1160px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 pb-6 sm:pb-9 border-b hairline overflow-hidden rounded-b-3xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end">
         <div class="lg:col-span-8 reveal visible">
           <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-gold mb-2.5 sm:mb-3 flex items-center gap-2">
@@ -748,7 +748,7 @@
     <!-- =====================================================================
          03. FOUR EXPERIENCES (ri.img2.png - ri.img5.png)
          ===================================================================== -->
-    <section id="lineup" class="max-w-[1160px] mx-auto px-3.5 sm:px-6 py-8 sm:py-14 border-b hairline">
+    <section id="lineup" class="max-w-[1160px] mx-auto px-3.5 sm:px-6 py-6 sm:py-10 border-b hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7 reveal">
         <div>
           <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.2em] text-gold block mb-1">01 / Experiences</span>
@@ -766,7 +766,7 @@
       <div id="lineupList" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 reveal">
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open Cinema Eve portal" onclick="openPortal('cinema-eve')" onkeydown="if(event.key==='Enter') openPortal('cinema-eve')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img2.png" alt="Cinema Eve poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img2.png" alt="Cinema Eve poster" loading="eager" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Cinema Eve</h3>
@@ -776,7 +776,7 @@
 
         <article data-cat="eves" tabindex="0" role="button" aria-label="Open WL&WDJ portal" onclick="openPortal('wlwdj')" onkeydown="if(event.key==='Enter') openPortal('wlwdj')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img3.png" alt="WL&WDJ poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img3.png" alt="WL&WDJ poster" loading="eager" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">WL&amp;WDJ</h3>
@@ -786,17 +786,17 @@
 
         <article data-cat="explorin" tabindex="0" role="button" aria-label="Open Vrindavan Daybreak portal" onclick="openPortal('vrindavan')" onkeydown="if(event.key==='Enter') openPortal('vrindavan')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img4.png" alt="Vrindavan Daybreak poster" loading="eager" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
-            <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Vrindavan Daybreak</h3>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-gold shrink-0 tabular-nums">₹2,099 / ₹2,699</span>
+            <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">Vrindavan</h3>
+            <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-gold shrink-0 tabular-nums">₹2,099+</span>
           </div>
         </article>
 
         <article data-cat="rihunt" tabindex="0" role="button" aria-label="Open The 12-Hour Code Hunt portal" onclick="openPortal('code-hunt')" onkeydown="if(event.key==='Enter') openPortal('code-hunt')" class="poster-card tilt-card glass-sheen">
           <div class="poster-frame">
-            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="lazy" decoding="async" onerror="this.style.opacity='0.15'" />
+            <img src="ri.img5.png" alt="The 12-Hour Code Hunt poster" loading="eager" decoding="async" onerror="this.style.opacity='0.15'" />
           </div>
           <div class="poster-meta px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 border-t hairline">
             <h3 class="font-serif text-[15px] sm:text-lg text-paper truncate">12-Hour Code Hunt</h3>
@@ -832,7 +832,7 @@
           </div>
           <div class="poster-meta px-2 sm:px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-t hairline">
             <h3 class="font-serif text-[13px] sm:text-lg text-paper leading-tight truncate">Explorin Lyf</h3>
-            <span class="font-mono text-[9px] sm:text-[11px] font-semibold text-gold tabular-nums">₹2,099 / ₹2,699</span>
+            <span class="font-mono text-[9px] sm:text-[11px] font-semibold text-gold tabular-nums">₹2,099+</span>
           </div>
         </article>
 
@@ -2104,8 +2104,4 @@
   </script>
 </body>
 </html>
-
-
-
-
 
